@@ -43,10 +43,33 @@ This chapter follows Section~4 of \cite{LRR25}.
 
 \begin{example}[{\cite[Examples 4.3 and 4.4]{LRR25}}]
   \label{ex:4.3}
-  \uses{cor:4.2}
-  The equality $\E_{\Q}[1/X^*] = 1$ in Corollary~\ref{cor:4.2} cannot be relaxed (a coin toss). For
-  the null of all Dirac masses on $[0, 1]$, $\Peff$ contains every sub-probability measure.
+  \lean{Larsson2025Numeraire.example_4_3_null, Larsson2025Numeraire.example_4_3,
+    Larsson2025Numeraire.example_4_3_isNumeraire, Larsson2025Numeraire.example_4_4_isEVar_iff,
+    Larsson2025Numeraire.example_4_4_effectiveSet,
+    Larsson2025Numeraire.example_4_4_not_absolutelyContinuous,
+    Larsson2025Numeraire.example_4_4_lintegral_rnDeriv, Larsson2025Numeraire.example_4_4_ripr,
+    Larsson2025Numeraire.example_4_4_iff}
+  \leanok
+  \uses{cor:4.2, thm:3.6, lem:dirac-null, lem:alt-in-effective}
+  The equality $\E_{\Q}[1/X^*] = 1$ in Corollary~\ref{cor:4.2} cannot be relaxed: on $\{0, 1\}$,
+  with $X_0(0) = 2$, $X_0(1) = 1/2$ generating $\Pcal = \{\PP : \PP(0) \le 1/3\}$ and $\Q = \delta_0$,
+  the e-variable $X_0$ satisfies the hypotheses with $\E_{\Q}[1/X_0] = 1/2$ but is not the
+  numeraire; the numeraire is $X^*$ with $X^*(0) = 3$, $X^*(1) = 0$, and $\E_{\Q}[1/X^*] = 1/3$.
+  For the null of all Dirac masses on $[0, 1]$, the e-variables are the measurable functions with
+  values in $[0, 1]$ and $\Peff$ is the set of all sub-probability measures; for the uniform
+  alternative $\Q$, no element of $\Pcal$ is absolutely continuous with respect to $\Q$, condition
+  (b) of Theorem~\ref{thm:3.6} with $\Pcal$ in place of $\Peff$ holds for every $\PP^*$ equivalent
+  to $\Q$, and with $\Peff$ only for $\PP^* = \Q$, the RIPr.
 \end{example}
+
+\begin{proof}
+  \leanok
+  Every e-variable $X$ has $X(0) \le 3$, from the element of $\Pcal$ with $\PP(0) = 1/3$, so that
+  $\E_{\Q}[X/X^*] = X(0)/3 \le 1$, while $\E_{\Q}[X^*/X_0] = 3/2$. The Dirac null is
+  Lemma~\ref{lem:dirac-null}; the Dirac masses are singular to $\Q$, so that $d\delta_\omega/d\PP^*$
+  vanishes $\Q$-almost everywhere; and $\Q \in \Peff$ is its own RIPr
+  (Lemma~\ref{lem:alt-in-effective}), which Theorem~\ref{thm:3.6} characterizes.
+\end{proof}
 
 \begin{lemma}[{\cite[Lemma 4.5]{LRR25}}]
   \label{lem:4.5}
@@ -102,10 +125,26 @@ This chapter follows Section~4 of \cite{LRR25}.
 
 \begin{example}[{\cite[Example 4.9]{LRR25}}]
   \label{ex:4.9}
-  \uses{lem:4.5}
+  \lean{Larsson2025Numeraire.gaussianMixtures, Larsson2025Numeraire.example_4_9_klIntegral,
+    Larsson2025Numeraire.example_4_9_mem_effectiveSet,
+    Larsson2025Numeraire.example_4_9_absolutelyContinuousSet, Larsson2025Numeraire.example_4_9_ripr,
+    Larsson2025Numeraire.example_4_9_klIntegral_ripr}
+  \leanok
+  \uses{lem:cauchy-mixture, lem:alt-in-effective}
   For the finite Gaussian mixtures and the Cauchy alternative, $H(\Q \mid \PP) = \infty$ for every
-  $\PP \in \Pcal$, while $\Q \in \Peff$ is the RIPr.
+  $\PP \in \Pcal$, while $\Q \in \Peff$ is the RIPr, with $H(\Q \mid \PP^*) = 0$.
 \end{example}
+
+\begin{proof}
+  \leanok
+  The paper obtains $\Q \in \Peff$ from Lemma~\ref{lem:4.5} and a uniform approximation of the
+  Cauchy density by finite Gaussian mixtures. The proof here uses that $\Q$ is a mixture of
+  Gaussian laws (Lemma~\ref{lem:cauchy-mixture}) and that $\Peff$ contains the mixtures of its
+  elements; then $\Q$ is its own RIPr (Lemma~\ref{lem:alt-in-effective}). A finite Gaussian mixture
+  has a density at most $C e^{-a x^2}$ for some $a > 0$, since $(x - m)^2 \ge x^2/2 - m^2$, so that
+  $\log(d\Q/d\PP) \ge (a/2)(1 + x^2) - K$, by $\log y \le y - 1$; and
+  $\E_{\Q}[1 + x^2] = \infty$.
+\end{proof}
 
 \begin{corollary}[{\cite[Corollary 4.10]{LRR25}}]
   \label{cor:4.10}

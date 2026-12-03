@@ -13,7 +13,7 @@ log-optimal with no assumption on the null or the alternative (Proposition 2.4, 
 duality with the reverse information projection (Theorems 3.6, 3.13), the verification theorems
 and the reference-measure criteria (Theorems 4.1, 4.7, Corollaries 4.2, 4.6, 4.10, 4.11), the
 reverse Rényi projection (Theorem 6.1) and the inadmissibility of universal inference (Lemma 7.1),
-and the examples of Section 5. Statlib and LMLExplore's e-values library already contain much of
+and the examples of Sections 3 to 5. Statlib and LMLExplore's e-values library already contain much of
 it.
 
 - Website: https://RemyDegenne.github.io/Larsson2025Numeraire/, with the blueprint, the referee site and the

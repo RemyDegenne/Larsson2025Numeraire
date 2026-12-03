@@ -362,3 +362,53 @@ provide, at the generality of the literature. Its Lean code goes to
   $0 < \mu(B) < \infty$, as $\mu$ is $\sigma$-finite, and the expectation of that e-variable under
   the element of $\Peff$ is at least $\mu(B)^{-1} \int_B p/f \, d\mu > 1$.
 \end{proof}
+
+\begin{lemma}[the null of the Dirac masses]
+  \label{lem:dirac-null}
+  \lean{ProbabilityTheory.IsEVar.le_one_of_dirac_mem, ProbabilityTheory.isEVar_iff_of_dirac_mem,
+    ProbabilityTheory.mem_effectiveSet_of_dirac_mem, ProbabilityTheory.effectiveSet_eq_of_dirac_mem}
+  \leanok
+  If $\Pcal$ contains the Dirac mass at every point, every e-variable is at most $1$ everywhere,
+  and every measure of mass at most one belongs to $\Peff$. If moreover the elements of $\Pcal$ have
+  mass at most one, the e-variables are the measurable functions with values in $[0, 1]$, and
+  $\Peff$ is the set of all measures of mass at most one \cite[Example 4.4]{LRR25}.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $X(\omega) = \E_{\delta_\omega}[X] \le 1$, so that $\E_{\mu}[X] \le \mu(\Omega) \le 1$; and the
+  constant $1$ is an e-variable when the elements of $\Pcal$ have mass at most one.
+\end{proof}
+
+\begin{lemma}[an alternative in the effective null]
+  \label{lem:alt-in-effective}
+  \lean{ProbabilityTheory.isNumeraire_one_of_mem_effectiveSet,
+    ProbabilityTheory.ripr_eq_self_of_mem_effectiveSet, ProbabilityTheory.ripr_eq_self_iff,
+    ProbabilityTheory.klIntegral_ripr_eq_zero_of_mem_effectiveSet}
+  \leanok
+  \uses{def:3.1}
+  For a null of measures of mass at most one and a probability measure $\Q$, the constant $1$ is the
+  numeraire and $\Q$ is the RIPr, with $H(\Q \mid \PP^*) = 0$, if and only if $\Q \in \Peff$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $\Q \in \Peff$, every e-variable has $\E_{\Q}[X / 1] \le 1$, the numeraire property; the
+  converse holds as the RIPr belongs to $\Peff$.
+\end{proof}
+
+\begin{lemma}[the Cauchy law as a scale mixture of Gaussian laws]
+  \label{lem:cauchy-mixture}
+  \lean{ProbabilityTheory.lintegral_gammaPDF_mul_gaussianPDF,
+    ProbabilityTheory.cauchyMeasure_eq_comp_gaussianReal}
+  \leanok
+  The Cauchy law of location $x_0$ and scale $\gamma > 0$ is the mixture of the Gaussian laws
+  $\mathcal N(x_0, 1/\tau)$ over the Gamma law of shape $1/2$ and rate $\gamma^2/2$ of $\tau$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $\tau > 0$, the product of the Gamma density at $\tau$ and of the Gaussian density at $x$ is
+  $\frac{\gamma}{2\pi} e^{-c\tau}$ with $c = ((x - x_0)^2 + \gamma^2)/2$, whose integral over $\tau$
+  is $\frac{\gamma}{\pi((x - x_0)^2 + \gamma^2)}$; Tonelli's theorem gives the measures.
+\end{proof}

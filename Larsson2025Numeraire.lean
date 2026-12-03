@@ -1,11 +1,13 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
 public import Larsson2025Numeraire.ForLMLExplore.EValues.ConstraintNull.Numeraire
+public import Larsson2025Numeraire.ForLMLExplore.EValues.EffectiveSet.Dirac
 public import Larsson2025Numeraire.ForLMLExplore.EValues.EffectiveSet.Dominated
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.BoundedInProbability
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Density
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Duality
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.EffectiveSet
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.EntropyMinimizing
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.ExponentialFamily
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Involution
@@ -13,6 +15,7 @@ public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.LogOptimal
 public import Larsson2025Numeraire.ForLMLExplore.EValues.SubGaussian.Numeraire
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Utility.Power
 public import Larsson2025Numeraire.ForLMLExplore.MeasureTheory.Measure.Decomposition.RadonNikodym
+public import Larsson2025Numeraire.ForLMLExplore.Probability.Distributions.Cauchy
 public import Larsson2025Numeraire.LRR2025.Corollary3_15
 public import Larsson2025Numeraire.LRR2025.Corollary4_10
 public import Larsson2025Numeraire.LRR2025.Corollary4_11
@@ -21,6 +24,9 @@ public import Larsson2025Numeraire.LRR2025.Corollary4_6
 public import Larsson2025Numeraire.LRR2025.Definition2_1
 public import Larsson2025Numeraire.LRR2025.Defs
 public import Larsson2025Numeraire.LRR2025.Example3_12
+public import Larsson2025Numeraire.LRR2025.Example4_3
+public import Larsson2025Numeraire.LRR2025.Example4_4
+public import Larsson2025Numeraire.LRR2025.Example4_9
 public import Larsson2025Numeraire.LRR2025.Example5_1
 public import Larsson2025Numeraire.LRR2025.Example5_2
 public import Larsson2025Numeraire.LRR2025.Example5_3
