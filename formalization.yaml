@@ -72,8 +72,10 @@ status:
     alignment.statements. 13 follow from Statlib and LMLExplore and are proved (Theorem 2.6
     existence, Lemmas 2.3, 3.3, 4.5, the strong duality of Theorems 3.6 and 3.13, Theorem 4.1,
     Corollaries 4.2 and 4.6); 20 sorries remain. The examples of Section 5 and the numbered
-    examples are blueprint items, not headline results.
-  sorry_count: 20
+    examples are blueprint items, not headline results. Round of 2026-12-03: Section 2 is proved
+    (Definition 2.1, Proposition 2.4 and its uniqueness, the four conditions of Theorem 2.6), with
+    the library-shaped log-optimality and boundedness in probability in ForLMLExplore/.
+  sorry_count: 16
   sorry_in_definitions: 0
 
 automation:
@@ -112,7 +114,7 @@ alignment:
     - source: "def:2.1 — Definition 2.1"
       lean: "Larsson2025Numeraire.definition_2_1_iff"
       module: "Larsson2025Numeraire.LRR2025.Definition2_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: "Statlib's IsNumeraire agrees with the paper's definition, with the ratio convention (1.1)."
     - source: "lem:2.3 — Lemma 2.3"
@@ -123,13 +125,13 @@ alignment:
     - source: "prop:2.4 — Proposition 2.4"
       lean: "Larsson2025Numeraire.proposition_2_4"
       module: "Larsson2025Numeraire.LRR2025.Proposition2_4"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: "Ratios with the convention ∞/∞ = 1 of (1.1)."
     - source: "prop:2.4 — Proposition 2.4, uniqueness"
       lean: "Larsson2025Numeraire.proposition_2_4_ae_eq"
       module: "Larsson2025Numeraire.LRR2025.Proposition2_4"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:2.6 — Theorem 2.6, existence"
       lean: "Larsson2025Numeraire.theorem_2_6_exists"
@@ -139,7 +141,7 @@ alignment:
     - source: "thm:2.6 — Theorem 2.6, the four equivalent conditions"
       lean: "Larsson2025Numeraire.theorem_2_6_tfae"
       module: "Larsson2025Numeraire.LRR2025.Theorem2_6"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: "Stated for a given numeraire, numeraires being Q-almost surely unique."
     - source: "lem:3.3 — Lemma 3.3"

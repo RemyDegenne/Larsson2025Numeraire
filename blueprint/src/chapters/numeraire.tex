@@ -26,6 +26,7 @@ $\PP \in \Pcal$ (Statlib's \texttt{IsEVar}); $\Ecal$ is the set of e-variables.
 \end{definition}
 
 \begin{proof}
+  \leanok
   Statlib's \texttt{isNumeraire\_iff}: an e-variable $X^*$ is a numeraire iff
   $\E_{\Q}[X / X^*] \le \Q(0 < X^* < \infty)$ for every e-variable $X$, the division being that of
   $[0, \infty]$. Taking $X = 1$ gives $\Q(X^* = 0) = 0$. For an e-variable $X$, the function equal to
@@ -59,8 +60,9 @@ $\PP \in \Pcal$ (Statlib's \texttt{IsEVar}); $\Ecal$ is the set of e-variables.
 \end{proposition}
 
 \begin{proof}
-  Jensen's inequality for one direction; for the other, $X(t) = (1 - t) X^* + t X$ and Fatou's lemma
-  on $t^{-1} \log(X(t) / X^*)$ as $t \to 0$. Lemma~\ref{lem:logopt}.
+  \leanok
+  Replacing an e-variable $X$ by $\infty$ on the $\Pcal$-null event $\{X^* = \infty\}$ turns the
+  paper's condition into that of Lemma~\ref{lem:logopt}, which proves both claims.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 2.6]{LRR25}}]
@@ -75,6 +77,7 @@ $\PP \in \Pcal$ (Statlib's \texttt{IsEVar}); $\Ecal$ is the set of e-variables.
 \end{theorem}
 
 \begin{proof}
+  \leanok
   The existence is Statlib's \texttt{exists\_isNumeraire}. The equivalence of the second and third
   conditions is LMLExplore's \texttt{absolutelyContinuousSet\_iff\_forall\_isEVar\_ae\_ne\_top}, and
   the first and second are equivalent by the numeraire property. Boundedness in probability is

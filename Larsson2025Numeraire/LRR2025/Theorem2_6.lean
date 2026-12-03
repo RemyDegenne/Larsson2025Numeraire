@@ -5,8 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Statlib.EValues.NumeraireExistence
-public import LMLExplore.MeasureTheory.Measure.AbsolutelyContinuousSet
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.BoundedInProbability
 
 /-!
 # Theorem 2.6: existence and finiteness of the numeraire
@@ -19,7 +18,9 @@ the e-variables are bounded in probability under `Q` [LRR25, Theorem 2.6]. Lemma
 (`ProbabilityTheory.exists_isNumeraire`) through its Komlós-type lemma
 (`MeasureTheory.komlos_ennreal`) and the maximization of bounded utilities
 (`ProbabilityTheory.IsEVarClass.exists_max_eintegral_utility`), and Lemma 2.7 is the implication
-from the second condition to the fourth.
+from the second condition to the fourth. This project proves that implication with the numeraire
+instead (`ProbabilityTheory.IsNumeraire.tendsto_iSup_measure_lt`): a finite numeraire `X` bounds
+`Q (a < Y)` by `1 / b + Q (a / b < X)` uniformly in the e-variable `Y`.
 
 ## Main statements
 
@@ -57,6 +58,12 @@ theorem theorem_2_6_tfae (hS : ∀ P ∈ S, IsProbabilityMeasure P) (hX : IsNume
       ∀ Y, IsEVar Y S → ∀ᵐ ω ∂Q, Y ω ≠ ∞,
       Q.AbsolutelyContinuousSet S,
       Tendsto (fun a : ℝ≥0 ↦ ⨆ (Y) (_ : IsEVar Y S), Q {ω | (a : ℝ≥0∞) < Y ω}) atTop (𝓝 0)] := by
-  sorry
+  tfae_have 1 → 2 := fun h Y hY ↦ by
+    filter_upwards [h, hX.ae_eq_top_of_eq_top hY] with ω h1 h2 using fun h3 ↦ h1 (h2 h3)
+  tfae_have 2 → 1 := fun h ↦ h X hX.isEVar
+  tfae_have 2 ↔ 3 := absolutelyContinuousSet_iff_forall_isEVar_ae_ne_top.symm
+  tfae_have 2 ↔ 4 := (tendsto_iSup_measure_lt_iff_forall_isEVar_ae_ne_top
+    fun P hP ↦ (hS P hP).measure_univ.le).symm
+  tfae_finish
 
 end Larsson2025Numeraire

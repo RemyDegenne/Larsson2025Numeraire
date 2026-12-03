@@ -1,5 +1,7 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.BoundedInProbability
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.LogOptimal
 public import Larsson2025Numeraire.LRR2025.Corollary3_15
 public import Larsson2025Numeraire.LRR2025.Corollary4_10
 public import Larsson2025Numeraire.LRR2025.Corollary4_11

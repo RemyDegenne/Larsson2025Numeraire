@@ -7,25 +7,49 @@ provide, at the generality of the literature. Its Lean code goes to
 
 \begin{lemma}[{\cite[Proposition 2.4]{LRR25}}]
   \label{lem:logopt}
-  For any $\Q$, a $\Q$-almost surely positive e-variable $X$ is a numeraire iff
+  \lean{ProbabilityTheory.isNumeraire_iff_setEIntegral_log_div_nonpos,
+    ProbabilityTheory.isNumeraire_of_setEIntegral_log_div_nonpos,
+    ProbabilityTheory.IsNumeraire.setEIntegral_log_div_nonpos,
+    ProbabilityTheory.ae_eq_of_setEIntegral_log_div_nonpos,
+    ENNReal.one_le_ite_midpoint_div_mul_ite_midpoint_div}
+  \leanok
+  For any finite measure $\Q$, a $\Q$-almost surely positive e-variable $X$ is a numeraire iff
   $\E_{\Q}[\log(Y/X) \indic_{\{X < \infty\}}] \le 0$ for every e-variable $Y$, with the division of
-  $[0, \infty]$; two such e-variables are $\Q$-almost surely equal. This is
-  Proposition~\ref{prop:2.4}: replacing $Y$ by $\infty$ on the $\Pcal$-null set $\{X = \infty\}$
-  turns the paper's condition into this one.
+  $[0, \infty]$; two such e-variables are $\Q$-almost surely equal, for any null. Nothing is assumed on
+  $\E_{\Q}[\log X]$. This is Proposition~\ref{prop:2.4}: replacing $Y$ by $\infty$ on the $\Pcal$-null
+  set $\{X = \infty\}$ turns the paper's condition into this one.
 \end{lemma}
 
 \begin{proof}
-  Jensen's inequality, and Fatou's lemma on $t^{-1} \log(1 - t + tY/X)$ on $\{X < \infty\}$ as
-  $t \to 0$, bounded below by $t^{-1}\log(1 - t) \ge -2 \log 2$ for $t < 1/2$.
+  \leanok
+  \uses{lem:2.10}
+  A numeraire $X$ is a numeraire under $\Q$ restricted to $\{X < \infty\}$, and Jensen's inequality
+  gives the condition. For the uniqueness, let $X$ and $X'$ satisfy it and set $Z = (X + X')/2$, an
+  e-variable. Let $u = Z/X$ on $\{X < \infty\}$ and $u = 1$ elsewhere, and $v$ likewise with $X'$.
+  Then $\E_{\Q}[\log u] \le 0$ and $\E_{\Q}[\log v] \le 0$, with $v \ge 1/2$, so that
+  $\E_{\Q}[\log(uv)] \le 0$. Where $X$ and $X'$ are finite, $uv = Z^2/(XX') \ge 1$ by the inequality of
+  arithmetic and geometric means, with equality only where $X = X'$; where one of them is infinite
+  and the other is not, $uv = \infty$. Hence $\log(uv) = 0$ almost surely, and $X = X'$ almost surely.
+  The numeraire exists and satisfies the condition, so that an e-variable satisfying it is almost
+  surely the numeraire, hence a numeraire. (The paper uses Fatou's lemma on
+  $t^{-1} \log(1 - t + tY/X)$ as $t \to 0$ instead.)
 \end{proof}
 
 \begin{lemma}[{\cite[Theorem 2.6]{LRR25}}]
   \label{lem:bdd-prob}
-  The e-variables are bounded in probability under $\Q$ iff they are all $\Q$-almost surely
-  finite.
+  \lean{ProbabilityTheory.tendsto_iSup_measure_lt_iff_forall_isEVar_ae_ne_top,
+    ProbabilityTheory.tendsto_iSup_measure_lt_iff_absolutelyContinuousSet,
+    ProbabilityTheory.IsNumeraire.measure_lt_le,
+    ProbabilityTheory.IsNumeraire.tendsto_iSup_measure_lt,
+    ProbabilityTheory.ae_ne_top_of_tendsto_iSup_measure_lt}
+  \leanok
+  For a finite measure $\Q$, the e-variables are bounded in probability under $\Q$ iff they are all
+  $\Q$-almost surely finite, iff $\Q \ll \Pcal$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
+  \uses{lem:2.10}
   With a finite numeraire $X^*$, $\Q(X > a) \le \Q(X/X^* > b) + \Q(X^* > a/b) \le 1/b + \Q(X^* >
   a/b)$ for every e-variable $X$, uniformly; conversely, $\Q(X = \infty) \le \sup_Y \Q(Y > a)$.
   (The paper uses a decomposition lemma of Brannath and Schachermayer instead of the numeraire.)

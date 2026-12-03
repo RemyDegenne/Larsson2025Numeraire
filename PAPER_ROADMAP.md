@@ -14,15 +14,15 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R6 | The effective null of a dominated null and of a finite null | exists | `ProbabilityTheory.mem_effectiveSet_iff_rnDeriv_mem_closedSolidConvexHull` | – | |
 | R7 | The dominated criterion `E_Q[p / p*] ≤ 1` for the numeraire | exists | `ProbabilityTheory.isNumeraire_div_rnDeriv_iff` | – | |
 | R8 | The power-utility duality with Rényi divergences and its attainment | exists | `ProbabilityTheory.maxUtility_powerUtility_eq_iSup_renyiDiv` | – | |
-| R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
+| R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
 | R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R11 | The reverse information projection of a point null | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire.lean` |
 | R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
 | R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | todo | `ForLMLExplore/EValues/Utility/Power.lean` |
-| R14 | E-variables are bounded in probability exactly when they are almost surely finite | staged | S1 | todo | `ForLMLExplore/EValues/Numeraire.lean` |
+| R14 | E-variables are bounded in probability exactly when they are almost surely finite | staged | S1 | proved | `ForLMLExplore/EValues/Numeraire/BoundedInProbability.lean` |
 | R15 | The numeraire under the conditional alternative and the general duality | staged | S2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R16 | Upper envelopes of the densities of the null bound those of the effective null | staged | S3 | todo | `ForLMLExplore/EValues/EffectiveSet/Dominated.lean` |
-| R17 | The ratio convention of the paper, the paper-local divergences, Definition 2.1 and Lemma 2.3 | paper | | todo | `LRR2025/Defs.lean`, `LRR2025/Definition2_1.lean`, `LRR2025/Lemma2_3.lean` |
+| R17 | The ratio convention of the paper, the paper-local divergences, Definition 2.1 and Lemma 2.3 | paper | | proved | `LRR2025/Defs.lean`, `LRR2025/Definition2_1.lean`, `LRR2025/Lemma2_3.lean` |
 
 ## Notes
 
