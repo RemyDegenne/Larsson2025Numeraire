@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_theorem_3_13_duality",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Larsson2025Numeraire.theorem_3_13_duality"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

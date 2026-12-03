@@ -1,0 +1,106 @@
+\chapter{The numeraire e-variable}
+\label{chap:numeraire}
+
+This chapter follows Section~2 of \cite{LRR25}. The null hypothesis $\Pcal$ is a set of probability
+measures on a measurable space $(\Omega, \mathcal F)$ and the alternative $\Q$ a probability
+measure. An e-variable is a measurable $X : \Omega \to [0, \infty]$ with $\E_{\PP}[X] \le 1$ for every
+$\PP \in \Pcal$ (Statlib's \texttt{IsEVar}); $\Ecal$ is the set of e-variables.
+
+\begin{definition}[{\cite[(1.1)]{LRR25}}]
+  \label{def:ratio}
+  \lean{Larsson2025Numeraire.ratio}
+  \leanok
+  Ratios of $[0, \infty]$-valued quantities use $x / \infty = 0$ and $\infty / x = \infty$ for finite
+  $x$, and $\infty / \infty = 1$. Division in $[0, \infty]$ in Lean agrees, except that it sets
+  $\infty / \infty = 0$.
+\end{definition}
+
+\begin{definition}[{\cite[Definition 2.1]{LRR25}}]
+  \label{def:2.1}
+  \lean{ProbabilityTheory.IsNumeraire, Larsson2025Numeraire.definition_2_1_iff}
+  \leanok
+  \uses{def:ratio}
+  A numeraire e-variable is a $\Q$-almost surely strictly positive e-variable $X^*$ such that
+  $\E_{\Q}[X / X^*] \le 1$ for every e-variable $X$. Statlib defines it as the first-order condition
+  for the maximization of the expected logarithm; the two definitions agree.
+\end{definition}
+
+\begin{proof}
+  Statlib's \texttt{isNumeraire\_iff}: an e-variable $X^*$ is a numeraire iff
+  $\E_{\Q}[X / X^*] \le \Q(0 < X^* < \infty)$ for every e-variable $X$, the division being that of
+  $[0, \infty]$. Taking $X = 1$ gives $\Q(X^* = 0) = 0$. For an e-variable $X$, the function equal to
+  $X$ on $\{X^* < \infty\}$ and to $\infty$ elsewhere is an e-variable, as $\{X^* = \infty\}$ is
+  $\Pcal$-null, and its ratio to $X^*$ in the sense of Definition~\ref{def:ratio} is the
+  $[0, \infty]$ ratio of $X$ on $\{X^* < \infty\}$ plus $\indic_{\{X^* = \infty\}}$.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 2.3]{LRR25}}]
+  \label{lem:2.3}
+  \lean{Larsson2025Numeraire.lemma_2_3}
+  \leanok
+  \uses{def:2.1}
+  A numeraire for $\Pcal$ that is an e-variable for a larger null $\Pcal' \supset \Pcal$ is the
+  numeraire for $\Pcal'$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The e-variables for $\Pcal'$ are e-variables for $\Pcal$.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 2.4]{LRR25}}]
+  \label{prop:2.4}
+  \lean{Larsson2025Numeraire.proposition_2_4, Larsson2025Numeraire.proposition_2_4_ae_eq}
+  \leanok
+  \uses{def:2.1, lem:logopt}
+  A $\Q$-almost surely strictly positive e-variable $X^*$ is a numeraire if and only if it is
+  log-optimal: $\E_{\Q}[\log(X / X^*)] \le 0$ for every e-variable $X$. A log-optimal e-variable is
+  unique up to $\Q$-null sets.
+\end{proposition}
+
+\begin{proof}
+  Jensen's inequality for one direction; for the other, $X(t) = (1 - t) X^* + t X$ and Fatou's lemma
+  on $t^{-1} \log(X(t) / X^*)$ as $t \to 0$. Lemma~\ref{lem:logopt}.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 2.6]{LRR25}}]
+  \label{thm:2.6}
+  \lean{Larsson2025Numeraire.theorem_2_6_exists, Larsson2025Numeraire.theorem_2_6_tfae}
+  \leanok
+  \uses{def:2.1, lem:2.8, lem:2.9, lem:2.10, lem:bdd-prob}
+  A numeraire exists. Moreover, the following are equivalent: the numeraire is $\Q$-almost surely
+  finite; every e-variable is $\Q$-almost surely finite; $\Q$ is absolutely continuous with respect
+  to $\Pcal$ ($\Q(A) = 0$ whenever $\PP(A) = 0$ for every $\PP \in \Pcal$); $\Ecal$ is bounded in
+  probability under $\Q$.
+\end{theorem}
+
+\begin{proof}
+  The existence is Statlib's \texttt{exists\_isNumeraire}. The equivalence of the second and third
+  conditions is LMLExplore's \texttt{absolutelyContinuousSet\_iff\_forall\_isEVar\_ae\_ne\_top}, and
+  the first and second are equivalent by the numeraire property. Boundedness in probability is
+  Lemma~\ref{lem:bdd-prob}.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma 2.8]{LRR25}}]
+  \label{lem:2.8}
+  \lean{MeasureTheory.komlos_ennreal}
+  \leanok
+  A sequence of $[0, \infty]$-valued random variables has forward convex combinations that converge
+  $\Q$-almost surely.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma 2.9]{LRR25}}]
+  \label{lem:2.9}
+  \lean{ProbabilityTheory.IsEVarClass.exists_max_eintegral_utility}
+  \leanok
+  \uses{lem:2.8}
+  For a utility function bounded from above, some e-variable attains the largest expected utility.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma 2.10]{LRR25}}]
+  \label{lem:2.10}
+  \lean{ProbabilityTheory.exists_isNumeraire}
+  \leanok
+  \uses{lem:2.8, lem:2.9}
+  A numeraire exists.
+\end{lemma}

@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_theorem_2_6_exists",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Larsson2025Numeraire.theorem_2_6_exists"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

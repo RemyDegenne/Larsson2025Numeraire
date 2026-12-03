@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_theorem_4_1_lintegral",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Larsson2025Numeraire.theorem_4_1_lintegral"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

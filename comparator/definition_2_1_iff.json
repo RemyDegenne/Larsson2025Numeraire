@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_definition_2_1_iff",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Larsson2025Numeraire.definition_2_1_iff"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

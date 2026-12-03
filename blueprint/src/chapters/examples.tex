@@ -1,0 +1,45 @@
+\chapter{Examples}
+\label{chap:examples}
+
+This chapter lists the examples of Section~5 of \cite{LRR25}. They are not headline results.
+
+\begin{example}[{\cite[§5.1]{LRR25}}]
+  \label{ex:param}
+  \uses{thm:4.7}
+  For $\Pcal = \{\Normal(1, 1), \Normal(-1, 1)\}$ and a symmetric alternative with positive density
+  $q$, the RIPr is the mixture $p^* = (p_1 + p_2)/2$ and the numeraire is $2q/(p_1 + p_2)$
+  \cite[(5.1)]{LRR25}.
+\end{example}
+
+\begin{example}[{\cite[§5.2]{LRR25}}]
+  \label{ex:bdd-mean}
+  \uses{cor:4.2}
+  For the laws on $[0, 1]$ with mean at most $\mu$ and the uniform alternative, the numeraire is
+  $1 + \lambda^*(Z - \mu)$ with $\lambda^*$ solving the first-order condition \cite[(5.2)]{LRR25}.
+  LMLExplore has the null, \texttt{meanLeNull}, and its $\mathrm{KL}_{\inf}$,
+  \texttt{klInf\_meanLeNull}.
+\end{example}
+
+\begin{example}[{\cite[§5.3]{LRR25}}]
+  \label{ex:subgaussian}
+  \uses{cor:4.2}
+  For the $1$-sub-Gaussian laws with nonpositive mean and the alternative $\Normal(\mu, 1)$,
+  $\mu > 0$, the numeraire is $e^{\mu Z - \mu^2/2}$ and the RIPr is $\Normal(0, 1)$. LMLExplore has
+  the null, \texttt{oneSidedSubgaussianNull}.
+\end{example}
+
+\begin{example}[{\cite[§5.4]{LRR25}}]
+  \label{ex:symmetric}
+  \uses{thm:4.1}
+  For the symmetric laws on $\R$, the e-variables are the functions below $1 + \phi(Z)$ with $\phi$
+  odd, and for an alternative with density $q$ the numeraire is $2q(Z)/(q(Z) + q(-Z))$. LMLExplore
+  has the null, \texttt{invariantLaws}, and its e-variables, \texttt{isEVar\_invariantLaws\_iff}.
+\end{example}
+
+\begin{example}[{\cite[§5.5]{LRR25}}]
+  \label{ex:expfam}
+  \uses{thm:4.7}
+  For a one-parameter exponential family $p_\theta = e^{\theta T - A(\theta)}$, the null
+  $\{p_\theta : \theta \in \Theta_0\}$ with smallest element $\theta^*$ and the alternative
+  $p_{\theta_1}$, $\theta_1 < \theta^*$, the RIPr is $p_{\theta^*}$.
+\end{example}

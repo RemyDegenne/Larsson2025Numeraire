@@ -2,4 +2,90 @@
 \label{chap:prerequisites}
 
 The library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
-provide, at the generality of the literature.
+provide, at the generality of the literature. Its Lean code goes to
+\texttt{Larsson2025Numeraire/ForLMLExplore/}, in LMLExplore's layout and namespaces.
+
+\begin{lemma}[{\cite[Proposition 2.4]{LRR25}}]
+  \label{lem:logopt}
+  For any $\Q$, a $\Q$-almost surely positive e-variable $X$ is a numeraire iff
+  $\E_{\Q}[\log(Y/X) \indic_{\{X < \infty\}}] \le 0$ for every e-variable $Y$, with the division of
+  $[0, \infty]$; two such e-variables are $\Q$-almost surely equal. This is
+  Proposition~\ref{prop:2.4}: replacing $Y$ by $\infty$ on the $\Pcal$-null set $\{X = \infty\}$
+  turns the paper's condition into this one.
+\end{lemma}
+
+\begin{proof}
+  Jensen's inequality, and Fatou's lemma on $t^{-1} \log(1 - t + tY/X)$ on $\{X < \infty\}$ as
+  $t \to 0$, bounded below by $t^{-1}\log(1 - t) \ge -2 \log 2$ for $t < 1/2$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 2.6]{LRR25}}]
+  \label{lem:bdd-prob}
+  The e-variables are bounded in probability under $\Q$ iff they are all $\Q$-almost surely
+  finite.
+\end{lemma}
+
+\begin{proof}
+  With a finite numeraire $X^*$, $\Q(X > a) \le \Q(X/X^* > b) + \Q(X^* > a/b) \le 1/b + \Q(X^* >
+  a/b)$ for every e-variable $X$, uniformly; conversely, $\Q(X = \infty) \le \sup_Y \Q(Y > a)$.
+  (The paper uses a decomposition lemma of Brannath and Schachermayer instead of the numeraire.)
+\end{proof}
+
+\begin{lemma}[{\cite[Theorems 3.6 and 4.7]{LRR25}}]
+  \label{lem:ripr-dual}
+  Assume $\Q \ll \Pcal$ and let $R \in \Peff$ be equivalent to $\Q$. Then $R$ is the RIPr iff
+  $\E_{\Q}[dP/dR] \le 1$ for every $P \in \Peff$, iff $\E_{\Q}[\log dP/dR] \le 0$ for every
+  $P \in \Peff$; with a reference measure, iff $\E_{\Q}[\log(((1-t) r + t p)/r)] \le 0$ for every
+  $t \in (0, 1)$ and $P \in \Pcal$.
+\end{lemma}
+
+\begin{proof}
+  The first condition says that $d\Q/dR$ is an e-variable, hence the numeraire by
+  Theorem~\ref{thm:4.1}. The logarithmic conditions follow by Jensen's inequality, and imply the
+  first by the argument of Proposition~\ref{prop:2.4} along $(1 - t) R + t P$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 3.13]{LRR25}}]
+  \label{lem:cond-numeraire}
+  Let $X^*$ be the numeraire, $\lambda^* = \Q(X^* < \infty) > 0$ and $\Q^* = \Q(\cdot \mid X^* <
+  \infty)$. Then $X^*$ is the numeraire under $\Q^*$, $\Q^* \ll \Pcal$, and the RIPr of $\Q^*$ is
+  that of $\Q$ divided by $\lambda^*$.
+\end{lemma}
+
+\begin{proof}
+  For an e-variable $X$, set $X' = X$ on $\{X^* < \infty\}$ and $\infty$ elsewhere; then
+  $\E_{\Q^*}[X/X^*] = (\E_{\Q}[X'/X^*] - \Q(X^* = \infty))/\lambda^* \le 1$.
+\end{proof}
+
+\begin{lemma}[{\cite[Corollary 3.15]{LRR25}}]
+  \label{lem:point-ripr}
+  For a point null $\{\PP_0\}$ and $N$ as in Corollary~\ref{cor:3.15}, the RIPr is
+  $\Q(N^c) \PP_0^a$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Corollaries 4.10 and 4.11]{LRR25}}]
+  \label{lem:entropy-min}
+  For $t > 0$, $\frac19(|\log t| \wedge |\log t|^2) \le \log\frac{2 + t + t^{-1}}{4}$
+  \cite[(4.5)]{LRR25}. For a convex dominated null, $\E_{\Q}|\log p_m - \log p_n| \le 9(H_m + H_n) +
+  3\sqrt{H_m + H_n}$ with $H_n$ the maximum description gains, so the log-densities converge in
+  $L^1(\Q)$, to the log-density of the RIPr by Theorem~\ref{thm:4.7} and Lemma~\ref{lem:4.5}.
+\end{lemma}
+
+\begin{lemma}[{\cite[Theorem 6.1]{LRR25}}]
+  \label{lem:renyi-unique}
+  For $\gamma > 1$, the maximizer of $\E_{\Q}[U(X)]$ over the e-variables is $\Q$-almost surely unique,
+  and $\PP \mapsto \E_{\Q}[(d\PP/d\Q)^{1-1/\gamma}]$ is strictly concave on the elements of $\Peff$
+  absolutely continuous with respect to $\Q$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma 7.1]{LRR25}}]
+  \label{lem:envelope}
+  With a reference measure $\mu$, a measurable $f$ with $f \ge p$ $\mu$-almost everywhere for the
+  density $p$ of every element of $\Pcal$ satisfies the same for every element of $\Peff$.
+\end{lemma}
+
+\begin{proof}
+  If $p > (1 + \delta) f$ on a set $A$ with $0 < \mu(A) < \infty$, then $\indic_A / (f \mu(A))$ is
+  an e-variable, $\infty$ on $\{f = 0\}$, whose expectation under the element of $\Peff$ is more
+  than $1$.
+\end{proof}

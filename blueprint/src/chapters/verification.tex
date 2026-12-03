@@ -1,0 +1,136 @@
+\chapter{Finding the numeraire and the reverse information projection}
+\label{chap:verification}
+
+This chapter follows Section~4 of \cite{LRR25}.
+
+\begin{theorem}[{\cite[Theorem 4.1]{LRR25}}]
+  \label{thm:4.1}
+  \lean{Larsson2025Numeraire.theorem_4_1_iff, Larsson2025Numeraire.theorem_4_1_rnDeriv,
+    Larsson2025Numeraire.theorem_4_1_lintegral, Larsson2025Numeraire.theorem_4_1_maximal}
+  \leanok
+  \uses{lem:3.3, thm:2.6}
+  Assume $\Q \ll \Pcal$. A $\Q$-almost surely strictly positive e-variable $X^*$ is a numeraire iff
+  the measure $\PP^*$ with $d\PP^*/d\Q = 1/X^*$ belongs to $\Peff$; the numeraire is the only
+  e-variable that is a likelihood ratio between $\Q$ and an equivalent element of $\Peff$;
+  $\E_{\PP^*}[X^*] = 1$; and no $\PP \in \Peff$ equivalent to $\Q$ is setwise at least $\PP^*$ and
+  different from it.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{isNumeraire\_iff\_withDensity\_inv\_mem\_effectiveSet},
+  \texttt{isNumeraire\_iff\_exists\_ae\_eq\_rnDeriv}, \texttt{IsNumeraire.lintegral\_ripr\_eq\_one}
+  and \texttt{IsNumeraire.eq\_withDensity\_inv\_of\_le}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 4.2]{LRR25}}]
+  \label{cor:4.2}
+  \lean{Larsson2025Numeraire.corollary_4_2}
+  \leanok
+  \uses{thm:4.1, def:ratio}
+  Assume $\Q \ll \Pcal$ with $\Pcal = \{\PP \in M_1 : \E_{\PP}[X] \le 1 \text{ for all } X \in
+  \Ecal_0\}$ \cite[(4.1)]{LRR25}. A $\Q$-almost surely strictly positive e-variable $X^*$ with
+  $\E_{\Q}[1/X^*] = 1$ and $\E_{\Q}[X / X^*] \le 1$ for all $X \in \Ecal_0$ \cite[(4.2)]{LRR25} is the
+  numeraire, and the RIPr belongs to $\Pcal$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{isNumeraire\_of\_lintegral\_div\_le\_one} and
+  \texttt{ripr\_mem\_of\_lintegral\_div\_le\_one}; the ratios agree with those of $[0, \infty]$ as
+  $X^*$ is $\Q$-almost surely finite.
+\end{proof}
+
+\begin{example}[{\cite[Examples 4.3 and 4.4]{LRR25}}]
+  \label{ex:4.3}
+  \uses{cor:4.2}
+  The equality $\E_{\Q}[1/X^*] = 1$ in Corollary~\ref{cor:4.2} cannot be relaxed (a coin toss). For
+  the null of all Dirac masses on $[0, 1]$, $\Peff$ contains every sub-probability measure.
+\end{example}
+
+\begin{lemma}[{\cite[Lemma 4.5]{LRR25}}]
+  \label{lem:4.5}
+  \lean{Larsson2025Numeraire.lemma_4_5}
+  \leanok
+  \uses{def:3.1}
+  If every $\PP \in \Pcal$ is absolutely continuous with respect to a probability measure $\mu$, so
+  is every element of $\Peff$, and $\Peff$ is the smallest $\mu$-closed convex solid set of
+  densities containing $\Pcal$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{mem\_effectiveSet\_iff\_rnDeriv\_mem\_closedSolidConvexHull}, through the
+  bipolar theorem of Brannath and Schachermayer.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 4.6]{LRR25}}]
+  \label{cor:4.6}
+  \lean{Larsson2025Numeraire.corollary_4_6,
+    Larsson2025Numeraire.corollary_4_6_inter_isProbabilityMeasure}
+  \leanok
+  \uses{lem:4.5}
+  For finite $\Pcal$, $\Peff$ consists of the sub-probability measures setwise dominated by an
+  element of $\mathrm{conv}(\Pcal)$, and $\Peff \cap M_1 = \mathrm{conv}(\Pcal)$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{mem\_effectiveSet\_range\_iff} and
+  \texttt{effectiveSet\_range\_inter\_eq\_convexHull}.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 4.7]{LRR25}}]
+  \label{thm:4.7}
+  \lean{Larsson2025Numeraire.theorem_4_7}
+  \leanok
+  \uses{thm:3.6, lem:4.5, lem:ripr-dual}
+  Assume $\Q \ll \Pcal$ and that $\Q$ and the elements of $\Pcal$ are absolutely continuous with
+  respect to a probability measure $\mu$. For $p^* \in \Peff$ equivalent to $\Q$, each condition of
+  Theorem~\ref{thm:3.6} is equivalent to $\E_{\Q}[p / p^*] \le 1$ for all $p \in \Pcal$
+  \cite[(4.3)]{LRR25} and to $\E_{\Q}[\log(((1 - t) p^* + t p)/p^*)] \le 0$ for all $t \in (0, 1)$ and
+  $p \in \Pcal$ \cite[(4.4)]{LRR25}.
+\end{theorem}
+
+\begin{proof}
+  The first equivalence is LMLExplore's \texttt{isNumeraire\_div\_rnDeriv\_iff}; the second is
+  Jensen's inequality one way and $t \to 0$ the other (Lemma~\ref{lem:ripr-dual}).
+\end{proof}
+
+\begin{example}[{\cite[Example 4.9]{LRR25}}]
+  \label{ex:4.9}
+  \uses{lem:4.5}
+  For the finite Gaussian mixtures and the Cauchy alternative, $H(\Q \mid \PP) = \infty$ for every
+  $\PP \in \Pcal$, while $\Q \in \Peff$ is the RIPr.
+\end{example}
+
+\begin{corollary}[{\cite[Corollary 4.10]{LRR25}}]
+  \label{cor:4.10}
+  \lean{Larsson2025Numeraire.maxDescriptionGain, Larsson2025Numeraire.corollary_4_10}
+  \leanok
+  \uses{thm:4.7, lem:entropy-min}
+  Assume $\Q \ll \Pcal$, $\Pcal$ convex and dominated by a probability measure $\mu$. If $p_n \in
+  \Pcal$ have maximum description gains $H(\Q \mid p_n \leadsto \Pcal) = \sup_{p' \in \Pcal}
+  \E_{\Q}[\log(p'/p_n)] \to 0$, then $\log p_n \to \log p^*$ in $L^1(\Q)$, $p^*$ the RIPr.
+\end{corollary}
+
+\begin{proof}
+  Lemma~\ref{lem:entropy-min}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 4.11]{LRR25}}]
+  \label{cor:4.11}
+  \lean{Larsson2025Numeraire.corollary_4_11, Larsson2025Numeraire.corollary_4_11_of_eq,
+    Larsson2025Numeraire.corollary_4_11_klIntegral}
+  \leanok
+  \uses{cor:4.10, lem:entropy-min}
+  Under the assumptions of Corollary~\ref{cor:4.10}, if $H(\Q \mid p) < \infty$ for some $p \in
+  \Pcal$ and $H(\Q \mid p_n) \to \inf_{p \in \Pcal} H(\Q \mid p)$, then $\log p_n \to \log p^*$ in
+  $L^1(\Q)$; a minimizer is the RIPr; and $H(\Q \mid p^*) = \inf_{p \in \Pcal} H(\Q \mid p)$.
+\end{corollary}
+
+\begin{proof}
+  $H(\Q \mid p_n \leadsto \Pcal) = H(\Q \mid p_n) - \inf_p H(\Q \mid p)$ for large $n$;
+  Corollary~\ref{cor:4.10}, and the $L^1(\Q)$ convergence of the log-densities gives that of the
+  relative entropies (Lemma~\ref{lem:entropy-min}).
+\end{proof}

@@ -1,14 +1,20 @@
 {
   "LRR25": {
-    "uri": "",
+    "uri": "https://arxiv.org/abs/2402.18810",
     "citation": {
       "id": "LRR25",
-      "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
-      "issued": {"date-parts": [[2026]]}
+      "type": "article-journal",
+      "title": "The numeraire e-variable and reverse information projection",
+      "author": [
+        {"family": "Larsson", "given": "Martin"},
+        {"family": "Ramdas", "given": "Aaditya"},
+        {"family": "Ruf", "given": "Johannes"}
+      ],
+      "container-title": "The Annals of Statistics",
+      "volume": "53",
+      "issued": {"date-parts": [[2025]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2402.18810"},
+    "version": "v4"
   }
 }

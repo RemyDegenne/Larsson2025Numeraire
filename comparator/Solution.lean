@@ -3,9 +3,23 @@ Copyright (c) 2026 Remy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Remy Degenne
 -/
--- One import per file proving a headline result of formalization.yaml, for instance
--- `import Larsson2025Numeraire.LRR2025.Theorem1`. Until then, the library's root.
-import Larsson2025Numeraire
+import Larsson2025Numeraire.LRR2025.Definition2_1
+import Larsson2025Numeraire.LRR2025.Lemma2_3
+import Larsson2025Numeraire.LRR2025.Proposition2_4
+import Larsson2025Numeraire.LRR2025.Theorem2_6
+import Larsson2025Numeraire.LRR2025.Lemma3_3
+import Larsson2025Numeraire.LRR2025.Theorem3_6
+import Larsson2025Numeraire.LRR2025.Theorem3_13
+import Larsson2025Numeraire.LRR2025.Corollary3_15
+import Larsson2025Numeraire.LRR2025.Theorem4_1
+import Larsson2025Numeraire.LRR2025.Corollary4_2
+import Larsson2025Numeraire.LRR2025.Lemma4_5
+import Larsson2025Numeraire.LRR2025.Corollary4_6
+import Larsson2025Numeraire.LRR2025.Theorem4_7
+import Larsson2025Numeraire.LRR2025.Corollary4_10
+import Larsson2025Numeraire.LRR2025.Corollary4_11
+import Larsson2025Numeraire.LRR2025.Theorem6_1
+import Larsson2025Numeraire.LRR2025.Lemma7_1
 
 /-! # Comparator solution module
 

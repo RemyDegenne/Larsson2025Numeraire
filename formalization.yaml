@@ -7,9 +7,16 @@ version: "v0.4"
 project:
   name: "Larsson2025Numeraire"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A Lean 4 formalization of M. Larsson, A. Ramdas and J. Ruf, The numeraire e-variable and reverse
+    information projection (Ann. Statist. 53 (2025), arXiv:2402.18810v4): the main text, Sections 2
+    to 7 (the numeraire e-variable, its existence and log-optimality with no assumption on the null
+    or the alternative, duality with the reverse information projection, verification theorems,
+    the reference-measure characterization and entropy minimizing sequences, power utilities and
+    reverse Rényi projections, and the inadmissibility of universal inference). It is built on
+    LMLExplore (and through it Statlib, LML, Tau Ceti and Mathlib), whose e-values library and
+    Statlib already contain much of the paper: the numeraire, its existence, the effective null,
+    the reverse information projection and their duality. Phase 1 states the headline results with
+    sorry and freezes them as comparator challenges; phase 2 proves them.
   authors:
     - "Remy Degenne"
   responsible_maintainers:
@@ -22,38 +29,57 @@ repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "The numeraire e-variable and reverse information projection"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Martin Larsson"
+      - "Aaditya Ramdas"
+      - "Johannes Ruf"
+    id: "Ann. Statist. 53 (2025); arXiv:2402.18810v4, whose numbering the citations use"
+    type: "journal-article"
+    location: "Sections 2 to 7: every numbered proposition, theorem, corollary and lemma except Lemmas 2.7-2.10 (steps of the proof of Theorem 2.6); see status.scope"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv sources of revision v4 are in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author. Errors found in the paper are in
+      notes/paper-errata.md: Corollary 3.15 misses a factor Q(Nᶜ) in the reverse information
+      projection of a point null.
 
-related_formalizations: []   # earlier or parallel formalizations of this paper, if any
+related_formalizations:
+  - id: "https://github.com/LeanMachineLearning/LMLExplore"
+    relationship: "builds-on"
+    note: >-
+      Statlib (a dependency of LML) proves the existence and uniqueness of the numeraire through
+      Lemmas 2.8-2.10, the effective null, the reverse information projection and strong duality;
+      LMLExplore's EValues/ folder proves Theorem 4.1, Corollaries 3.15 (numeraire), 4.2 and 4.6,
+      Lemma 4.5, the reference-measure criterion of Theorem 4.7 and most of Theorem 6.1, citing
+      [LRR25].
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62F03"   # Parametric hypothesis testing
+    - "62B10"   # Statistical aspects of information-theoretic topics
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-03): 33 headline statements in Larsson2025Numeraire/LRR2025/, one file per
+    result: Definition 2.1 (agreement of Statlib's numeraire with the paper's), Lemma 2.3,
+    Proposition 2.4, Theorem 2.6, Lemma 3.3, Theorems 3.6 and 3.13, Corollary 3.15 (corrected,
+    E1), Theorem 4.1, Corollary 4.2, Lemma 4.5, Corollary 4.6, Theorem 4.7, Corollaries 4.10 and
+    4.11, Theorem 6.1 and Lemma 7.1; the Lean names and blueprint labels are in
+    alignment.statements. 13 follow from Statlib and LMLExplore and are proved (Theorem 2.6
+    existence, Lemmas 2.3, 3.3, 4.5, the strong duality of Theorems 3.6 and 3.13, Theorem 4.1,
+    Corollaries 4.2 and 4.6); 20 sorries remain. The examples of Section 5 and the numbered
+    examples are blueprint items, not headline results.
+  sorry_count: 20
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,11 +91,11 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
+  status: "agent-reviewed"
   reviewers: []
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were written and compared with the paper by an agent (Claude Opus 5.5)
+    on 2026-12-03. Comparator checks that the project proves exactly them.
 
 alignment:
   namespace: "Larsson2025Numeraire"
@@ -78,11 +104,185 @@ alignment:
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
     Links relation, read "paper relation Lean": exactMatch, closeMatch, broadMatch (the Lean
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
-    notes/paper-errata.md when the paper had to be corrected.
+    notes/paper-errata.md when the paper had to be corrected. Conventions: Statlib's IsNumeraire,
+    effectiveSet, ripr and klIntegral; the null a set of probability measures; ratios with the
+    paper's convention ∞/∞ = 1 (Larsson2025Numeraire.ratio) where it matters; expected logarithms
+    as extended integrals, -∞ when the negative part is not integrable.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "Larsson2025Numeraire.<name>"
-      module: "Larsson2025Numeraire.LRR2025.<File>"
+    - source: "def:2.1 — Definition 2.1"
+      lean: "Larsson2025Numeraire.definition_2_1_iff"
+      module: "Larsson2025Numeraire.LRR2025.Definition2_1"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+      note: "Statlib's IsNumeraire agrees with the paper's definition, with the ratio convention (1.1)."
+    - source: "lem:2.3 — Lemma 2.3"
+      lean: "Larsson2025Numeraire.lemma_2_3"
+      module: "Larsson2025Numeraire.LRR2025.Lemma2_3"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "prop:2.4 — Proposition 2.4"
+      lean: "Larsson2025Numeraire.proposition_2_4"
+      module: "Larsson2025Numeraire.LRR2025.Proposition2_4"
+      status: "stated"
+      relation: "exactMatch"
+      note: "Ratios with the convention ∞/∞ = 1 of (1.1)."
+    - source: "prop:2.4 — Proposition 2.4, uniqueness"
+      lean: "Larsson2025Numeraire.proposition_2_4_ae_eq"
+      module: "Larsson2025Numeraire.LRR2025.Proposition2_4"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:2.6 — Theorem 2.6, existence"
+      lean: "Larsson2025Numeraire.theorem_2_6_exists"
+      module: "Larsson2025Numeraire.LRR2025.Theorem2_6"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "thm:2.6 — Theorem 2.6, the four equivalent conditions"
+      lean: "Larsson2025Numeraire.theorem_2_6_tfae"
+      module: "Larsson2025Numeraire.LRR2025.Theorem2_6"
+      status: "stated"
+      relation: "exactMatch"
+      note: "Stated for a given numeraire, numeraires being Q-almost surely unique."
+    - source: "lem:3.3 — Lemma 3.3"
+      lean: "Larsson2025Numeraire.lemma_3_3"
+      module: "Larsson2025Numeraire.LRR2025.Lemma3_3"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "thm:3.6 — Theorem 3.6, characterization"
+      lean: "Larsson2025Numeraire.theorem_3_6_tfae"
+      module: "Larsson2025Numeraire.LRR2025.Theorem3_6"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:3.6 — Theorem 3.6, strong duality"
+      lean: "Larsson2025Numeraire.theorem_3_6_duality"
+      module: "Larsson2025Numeraire.LRR2025.Theorem3_6"
+      status: "proved"
+      relation: "broadMatch"
+      note: "Proved without the paper's hypothesis that Q is absolutely continuous with respect to the null, as Theorem 3.13 allows."
+    - source: "thm:3.13 — Theorem 3.13, (3.6)"
+      lean: "Larsson2025Numeraire.theorem_3_13_ripr"
+      module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:3.13 — Theorem 3.13, characterization"
+      lean: "Larsson2025Numeraire.theorem_3_13_tfae"
+      module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:3.13 — Theorem 3.13, strong duality"
+      lean: "Larsson2025Numeraire.theorem_3_13_duality"
+      module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "thm:3.13 — Theorem 3.13, conditional alternative"
+      lean: "Larsson2025Numeraire.theorem_3_13_cond"
+      module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:3.15 — Corollary 3.15"
+      lean: "Larsson2025Numeraire.corollary_3_15"
+      module: "Larsson2025Numeraire.LRR2025.Corollary3_15"
+      status: "stated"
+      relation: "closeMatch"
+      erratum: "E1"
+      note: "The reverse information projection is Q(Nᶜ) P₀ᵃ, not P₀ᵃ."
+    - source: "thm:4.1 — Theorem 4.1, verification"
+      lean: "Larsson2025Numeraire.theorem_4_1_iff"
+      module: "Larsson2025Numeraire.LRR2025.Theorem4_1"
+      status: "proved"
+      relation: "broadMatch"
+      note: "Proved without the paper's hypothesis that X is Q-almost surely strictly positive."
+    - source: "thm:4.1 — Theorem 4.1, likelihood ratios"
+      lean: "Larsson2025Numeraire.theorem_4_1_rnDeriv"
+      module: "Larsson2025Numeraire.LRR2025.Theorem4_1"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "thm:4.1 — Theorem 4.1, exactness"
+      lean: "Larsson2025Numeraire.theorem_4_1_lintegral"
+      module: "Larsson2025Numeraire.LRR2025.Theorem4_1"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "thm:4.1 — Theorem 4.1, maximality"
+      lean: "Larsson2025Numeraire.theorem_4_1_maximal"
+      module: "Larsson2025Numeraire.LRR2025.Theorem4_1"
+      status: "proved"
+      relation: "broadMatch"
+      note: "Proved without the hypothesis that Q is absolutely continuous with respect to the competing member of the effective null."
+    - source: "cor:4.2 — Corollary 4.2"
+      lean: "Larsson2025Numeraire.corollary_4_2"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_2"
+      status: "proved"
+      relation: "broadMatch"
+      note: "Proved without the hypothesis that X is Q-almost surely strictly positive, which follows from E_Q[1/X] = 1. Ratios with the convention ∞/∞ = 1 of (1.1)."
+    - source: "lem:4.5 — Lemma 4.5"
+      lean: "Larsson2025Numeraire.lemma_4_5"
+      module: "Larsson2025Numeraire.LRR2025.Lemma4_5"
+      status: "proved"
+      relation: "closeMatch"
+      note: "Closedness is under almost everywhere limits of sequences, equivalent for solid sets to closedness in probability; stated for finite measures, as the members of the effective null are."
+    - source: "cor:4.6 — Corollary 4.6"
+      lean: "Larsson2025Numeraire.corollary_4_6"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_6"
+      status: "proved"
+      relation: "exactMatch"
+      note: "A finite null is the range of a finite family."
+    - source: "cor:4.6 — Corollary 4.6, probability measures"
+      lean: "Larsson2025Numeraire.corollary_4_6_inter_isProbabilityMeasure"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_6"
+      status: "proved"
+      relation: "exactMatch"
+    - source: "thm:4.7 — Theorem 4.7"
+      lean: "Larsson2025Numeraire.theorem_4_7"
+      module: "Larsson2025Numeraire.LRR2025.Theorem4_7"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:4.10 — Corollary 4.10"
+      lean: "Larsson2025Numeraire.corollary_4_10"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_10"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:4.11 — Corollary 4.11"
+      lean: "Larsson2025Numeraire.corollary_4_11"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_11"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "cor:4.11 — Corollary 4.11, attained infimum"
+      lean: "Larsson2025Numeraire.corollary_4_11_of_eq"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_11"
+      status: "stated"
+      relation: "exactMatch"
+      note: "A minimizer is the RIPr as a density, Q-almost surely, the paper's identification."
+    - source: "cor:4.11 — Corollary 4.11, the minimal relative entropy"
+      lean: "Larsson2025Numeraire.corollary_4_11_klIntegral"
+      module: "Larsson2025Numeraire.LRR2025.Corollary4_11"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:6.1 — Theorem 6.1, duality"
+      lean: "Larsson2025Numeraire.theorem_6_1_duality"
+      module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:6.1 — Theorem 6.1, attainment"
+      lean: "Larsson2025Numeraire.theorem_6_1_exists"
+      module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:6.1 — Theorem 6.1, uniqueness of the maximizer"
+      lean: "Larsson2025Numeraire.theorem_6_1_ae_eq"
+      module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:6.1 — Theorem 6.1, uniqueness of the minimizer"
+      lean: "Larsson2025Numeraire.theorem_6_1_eq"
+      module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "thm:6.1 — Theorem 6.1, (6.4)"
+      lean: "Larsson2025Numeraire.theorem_6_1_formula"
+      module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
+      status: "stated"
+      relation: "exactMatch"
+    - source: "lem:7.1 — Lemma 7.1"
+      lean: "Larsson2025Numeraire.lemma_7_1"
+      module: "Larsson2025Numeraire.LRR2025.Lemma7_1"
+      status: "stated"
+      relation: "exactMatch"

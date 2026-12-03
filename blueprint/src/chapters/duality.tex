@@ -1,0 +1,99 @@
+\chapter{Duality and reverse information projection}
+\label{chap:duality}
+
+This chapter follows Section~3 of \cite{LRR25}.
+
+\begin{definition}[{\cite[Definitions 3.1 and 3.4]{LRR25}}]
+  \label{def:3.1}
+  \lean{ProbabilityTheory.effectiveSet, ProbabilityTheory.ripr, ProbabilityTheory.klIntegral}
+  \leanok
+  \uses{def:2.1}
+  The effective null $\Peff$ is the set of measures $\PP$ with $\E_{\PP}[X] \le 1$ for every
+  $X \in \Ecal$. The reverse information projection (RIPr) is the measure $\PP^*$ with
+  $d\PP^*/d\Q = 1 / X^*$, zero where the numeraire $X^*$ is infinite. The relative entropy
+  $H(\Q \mid \PP)$ is $\E_{\Q}[\log d\Q/d\PP]$ if $\Q \ll \PP$ and $+\infty$ otherwise
+  \cite[(3.1)]{LRR25}.
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma 3.3]{LRR25}}]
+  \label{lem:3.3}
+  \lean{Larsson2025Numeraire.lemma_3_3}
+  \leanok
+  \uses{def:3.1}
+  For a numeraire $X^*$, the measure $\PP^*$ with $d\PP^*/d\Q = 1/X^*$ belongs to $\Peff$, and it
+  does not depend on the numeraire.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\E_{\PP^*}[X] = \E_{\Q}[\indic_{\{X^* < \infty\}} X / X^*] \le 1$ by the numeraire property
+  (Statlib's \texttt{ripr\_mem\_effectiveSet}); numeraires are $\Q$-almost surely unique
+  (LMLExplore's \texttt{IsNumeraire.ripr\_eq}).
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 3.6]{LRR25}}]
+  \label{thm:3.6}
+  \lean{Larsson2025Numeraire.theorem_3_6_tfae, Larsson2025Numeraire.theorem_3_6_duality}
+  \leanok
+  \uses{lem:3.3, thm:2.6, lem:ripr-dual}
+  Assume $\Q \ll \Pcal$ and let $\PP^* \in \Peff$ be equivalent to $\Q$. The following are
+  equivalent: $\PP^*$ is the RIPr; $\E_{\Q}[d\PP^a/d\PP^*] \le 1$ for all $\PP \in \Peff$;
+  $\E_{\Q}[\log(d\PP^a/d\PP^*)] \le 0$ for all $\PP \in \Peff$. With $X^*$ the numeraire and $\PP^*$
+  the RIPr, $\E_{\Q}[\log X^*] = \sup_{X \in \Ecal} \E_{\Q}[\log X] = \inf_{\PP \in \Peff} H(\Q \mid
+  \PP) = H(\Q \mid \PP^*)$ \cite[(3.3)]{LRR25}.
+\end{theorem}
+
+\begin{proof}
+  The characterizations are Lemma~\ref{lem:ripr-dual}. Strong duality is Statlib's
+  \texttt{maxUtility\_eq\_iInf\_klIntegral\_effectiveSet} and
+  \texttt{maxUtility\_eq\_klIntegral\_ripr}, with the numeraire attaining the supremum
+  (\texttt{IsNumeraire.maxUtility\_eq\_eintegral}).
+\end{proof}
+
+\begin{example}[{\cite[Example 3.12]{LRR25}}]
+  \label{ex:3.12}
+  \uses{def:3.1}
+  For a simple null $\{\PP_0\}$, $\Peff$ is the set of sub-probability measures setwise below
+  $\PP_0$.
+\end{example}
+
+\begin{theorem}[{\cite[Theorem 3.13]{LRR25}}]
+  \label{thm:3.13}
+  \lean{Larsson2025Numeraire.theorem_3_13_ripr, Larsson2025Numeraire.theorem_3_13_tfae,
+    Larsson2025Numeraire.theorem_3_13_duality, Larsson2025Numeraire.theorem_3_13_cond}
+  \leanok
+  \uses{thm:3.6, lem:cond-numeraire}
+  Let $X^*$ be the numeraire and $\lambda^* = \Q(X^* < \infty)$. The RIPr is equivalent to $\Q$ on
+  $\{X^* < \infty\}$ and belongs to $\lambda^* \Peff$ \cite[(3.6)]{LRR25}. For a sub-probability
+  measure $\PP^* \ll \Q$ with these properties, the following are equivalent: $\PP^*$ is the RIPr;
+  $\E_{\Q}[(d\PP^a/d\PP^*) \indic_{\{X^* < \infty\}}] \le 1$ for all $\PP \in \Peff$;
+  $\E_{\Q}[\log(\lambda^* d\PP^a/d\PP^*) \indic_{\{X^* < \infty\}}] \le 0$ for all $\PP \in \Peff$.
+  Strong duality holds. If $\lambda^* \in (0, 1)$, the numeraire and the RIPr of
+  $\Q^* = \Q(\cdot \mid X^* < \infty)$ are $X^*$ and $\PP^*/\lambda^*$, with strong duality for
+  $\Q^*$ \cite[(3.7)]{LRR25}.
+\end{theorem}
+
+\begin{proof}
+  The case $\lambda^* = 0$ is degenerate, the case $\lambda^* = 1$ is Theorem~\ref{thm:3.6}, and
+  for $\lambda^* \in (0, 1)$ Theorem~\ref{thm:3.6} applies to $\Q^*$
+  (Lemma~\ref{lem:cond-numeraire}). When $\lambda^* < 1$ all terms of the strong duality are
+  infinite.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3.15]{LRR25}}, corrected]
+  \label{cor:3.15}
+  \lean{Larsson2025Numeraire.corollary_3_15}
+  \leanok
+  \uses{thm:3.13, lem:point-ripr}
+  For a point null $\{\PP_0\}$, let $N$ be a $\PP_0$-null set such that $\Q$ restricted to $N^c$ is
+  absolutely continuous with respect to $\PP_0$. The numeraire is $\infty \indic_N +
+  (d\Q^*/d\PP_0) \indic_{N^c}$ with $\Q^* = \Q(\cdot \mid N^c)$, and the RIPr is $\Q(N^c) \PP_0^a$,
+  with $\PP_0^a$ the part of $\PP_0$ absolutely continuous with respect to $\Q$. The paper states
+  that the RIPr is $\PP_0^a$, which holds when $\Q(N) = 0$ (erratum E1).
+\end{corollary}
+
+\begin{proof}
+  The numeraire is LMLExplore's \texttt{isNumeraire\_piecewise\_rnDeriv\_cond}. Off $N$,
+  $1 / X^* = \Q(N^c)\, d\PP_0/d\Q$ $\Q$-almost surely, and $1/X^* = 0 = d\PP_0^a/d\Q$ on $N$:
+  Lemma~\ref{lem:point-ripr}.
+\end{proof}
