@@ -18,7 +18,7 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R11 | The reverse information projection of a point null | target | EValues 1.2 | PR #766 | `ForLMLExplore/EValues/Numeraire.lean` |
 | R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
-| R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | proved | `ForLMLExplore/EValues/Utility/Power.lean`, `ForLMLExplore/MeasureTheory/Measure/Decomposition/RadonNikodym.lean` |
+| R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | PR #767 | `ForLMLExplore/EValues/Utility/Power.lean`, `ForLMLExplore/MeasureTheory/Measure/Decomposition/RadonNikodym.lean` |
 | R14 | E-variables are bounded in probability exactly when they are almost surely finite | staged | S1 | proved | `ForLMLExplore/EValues/Numeraire/BoundedInProbability.lean` |
 | R15 | The numeraire under the conditional alternative and the general duality | staged | S2 | proved | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R16 | Upper envelopes of the densities of the null bound those of the effective null | staged | S3 | proved | `ForLMLExplore/EValues/EffectiveSet/Dominated.lean` |
@@ -75,7 +75,19 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   `ℝ≥0∞` form of Statlib's `integral_rpow_rnDeriv_symm`, which belongs next to LMLExplore's
   `Measure.lintegral_rpow_rnDeriv_withDensity`; the densities use LMLExplore's form
   `c⁻¹ * Y ^ (-γ)`. The uniqueness of the reverse Rényi projection holds in any convex set of finite
-  measures absolutely continuous with respect to `Q`.
+  measures absolutely continuous with respect to `Q`. PR #767 ports it with other names:
+  `lintegral_rnDeriv_withDensity_inv_mul_rpow_neg` becomes `lintegral_rnDeriv_withDensity_rpow_neg`,
+  `ae_eq_rnDeriv_withDensity_inv_mul_rpow_neg` becomes `ae_eq_rnDeriv_withDensity_rpow_neg`,
+  `IsNumeraireFor.isMaxOn_lintegral_rnDeriv_rpow` becomes
+  `IsNumeraireFor.isMaxOn_lintegral_rnDeriv_rpow_one_sub_inv`, and
+  `ProbabilityTheory.eq_of_isMaxOn_lintegral_rnDeriv_rpow` becomes
+  `MeasureTheory.Measure.eq_of_isMaxOn_lintegral_rpow_rnDeriv`; the private midpoint inequalities
+  become `Real.strictConvexOn_rpow_of_neg`, `ENNReal.strictConvexOn_rpow_of_neg` and
+  `ENNReal.strictConcaveOn_rpow`. `ae_eq_of_isMaxOn_powerUtility` keeps its name but takes the
+  finite moment `∫⁻ X ^ (1 - γ) ∂Q ≠ ∞` instead of `[IsFiniteMeasure Q]` and masses at most one.
+  It inlines `rpow_lintegral_rnDeriv_rpow_one_sub_inv_le`, and leaves out
+  `lintegral_rpow_le_measure_univ_of_isMaxOn` and `IsNumeraireFor.isMaxOn_powerUtility`, which
+  `LRR2025/Theorem6_1.lean` uses and the bump keeps local.
 - R15: proved for any finite `Q`, in `Duality.lean` (`IsNumeraire.cond_ne_top`,
   `IsNumeraire.ripr_cond_ne_top`, `IsNumeraire.ripr_eq_smul`, `IsNumeraire.tfae_eq_ripr`); it uses
   R10's `tfae_eq_ripr` and R9's `IsNumeraire.restrict_ne_top`, so it ports after them.
