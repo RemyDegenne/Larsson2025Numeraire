@@ -14,7 +14,7 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R6 | The effective null of a dominated null and of a finite null | exists | `ProbabilityTheory.mem_effectiveSet_iff_rnDeriv_mem_closedSolidConvexHull` | – | |
 | R7 | The dominated criterion `E_Q[p / p*] ≤ 1` for the numeraire | exists | `ProbabilityTheory.isNumeraire_div_rnDeriv_iff` | – | |
 | R8 | The power-utility duality with Rényi divergences and its attainment | exists | `ProbabilityTheory.maxUtility_powerUtility_eq_iSup_renyiDiv` | – | |
-| R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
+| R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | PR #765 | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
 | R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R11 | The reverse information projection of a point null | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire.lean` |
 | R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
@@ -40,7 +40,14 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 - R9: EValues 1.2, its last-but-one bullet, asks for the case of a finite largest e-power, which
   LMLExplore has (`IsEVar.isNumeraire_of_maxEPower_le`); Proposition 2.4 needs any `Q` and a
   possibly infinite e-power. The library form avoids the paper's `∞ / ∞ = 1`: log-optimality on
-  `{X < ∞}`, `∫ᵉ ω in {X < ∞}, log (Y / X) ∂Q ≤ 0` for every e-variable `Y`.
+  `{X < ∞}`, `∫ᵉ ω in {X < ∞}, log (Y / X) ∂Q ≤ 0` for every e-variable `Y`. PR #765 ports it
+  with other names for the helpers: `eq_of_midpoint_div_mul_midpoint_div_eq_one` becomes the iff
+  `ENNReal.midpoint_div_mul_midpoint_div_eq_one_iff`, `eintegral_ne_bot_of_ae_ge` becomes
+  `MeasureTheory.bot_lt_eintegral_of_le` and `setEIntegral_ne_top_log_div` becomes
+  `MeasureTheory.setEIntegral_log_eq_eintegral_log_piecewise`. It leaves out
+  `IsEVar.ite_eq_top`, which `LRR2025/Definition2_1.lean` and `LRR2025/Proposition2_4.lean` use
+  and the bump keeps local, and `ENNReal.one_le_ite_midpoint_div_mul_ite_midpoint_div`, whose only
+  use the port proves through the finite case.
 - R10: needed by Theorem 4.7 and Corollary 4.10 (EValues 1.2, first and second bullets): for
   `Q ≪ S`, a member `R` of the effective null equivalent to `Q` is `ripr Q S` iff
   `∫⁻ dP/dR ∂Q ≤ 1` for every member `P` of the effective null, iff the logarithmic form holds, and
