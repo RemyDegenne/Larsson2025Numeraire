@@ -12,8 +12,9 @@ It covers the main text, Sections 2 to 7: the numeraire e-variable, which exists
 log-optimal with no assumption on the null or the alternative (Proposition 2.4, Theorem 2.6), its
 duality with the reverse information projection (Theorems 3.6, 3.13), the verification theorems
 and the reference-measure criteria (Theorems 4.1, 4.7, Corollaries 4.2, 4.6, 4.10, 4.11), the
-reverse Rényi projection (Theorem 6.1) and the inadmissibility of universal inference (Lemma 7.1).
-Statlib and LMLExplore's e-values library already contain much of it.
+reverse Rényi projection (Theorem 6.1) and the inadmissibility of universal inference (Lemma 7.1),
+and the examples of Section 5. Statlib and LMLExplore's e-values library already contain much of
+it.
 
 - Website: https://RemyDegenne.github.io/Larsson2025Numeraire/, with the blueprint, the referee site and the
   literature links (which declarations formalize which results of the paper). CI builds it on each

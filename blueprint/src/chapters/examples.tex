@@ -1,45 +1,170 @@
 \chapter{Examples}
 \label{chap:examples}
 
-This chapter lists the examples of Section~5 of \cite{LRR25}. They are not headline results.
+This chapter follows Section~5 of \cite{LRR25}. Its examples are not headline results. Each is
+stated here as a proposition, proved in \texttt{Larsson2025Numeraire/LRR2025/Example5\_<k>.lean} as
+a specialization of a library-shaped statement, at the generality the paper mentions after the
+example, in \texttt{Larsson2025Numeraire/ForLMLExplore/}. Four of the five examples rest on one
+criterion for densities, a form of Theorem~\ref{thm:4.1}, instead of Theorem~\ref{thm:4.7}: a
+candidate reverse information projection $\PP^*$ is guessed, and the numeraire $q/p^*$ is checked to
+be an e-variable.
 
-\begin{example}[{\cite[§5.1]{LRR25}}]
-  \label{ex:param}
-  \uses{thm:4.7}
-  For $\Pcal = \{\Normal(1, 1), \Normal(-1, 1)\}$ and a symmetric alternative with positive density
-  $q$, the RIPr is the mixture $p^* = (p_1 + p_2)/2$ and the numeraire is $2q/(p_1 + p_2)$
-  \cite[(5.1)]{LRR25}.
-\end{example}
-
-\begin{example}[{\cite[§5.2]{LRR25}}]
-  \label{ex:bdd-mean}
-  \uses{cor:4.2}
-  For the laws on $[0, 1]$ with mean at most $\mu$ and the uniform alternative, the numeraire is
-  $1 + \lambda^*(Z - \mu)$ with $\lambda^*$ solving the first-order condition \cite[(5.2)]{LRR25}.
-  LMLExplore has the null, \texttt{meanLeNull}, and its $\mathrm{KL}_{\inf}$,
-  \texttt{klInf\_meanLeNull}.
-\end{example}
-
-\begin{example}[{\cite[§5.3]{LRR25}}]
-  \label{ex:subgaussian}
-  \uses{cor:4.2}
-  For the $1$-sub-Gaussian laws with nonpositive mean and the alternative $\Normal(\mu, 1)$,
-  $\mu > 0$, the numeraire is $e^{\mu Z - \mu^2/2}$ and the RIPr is $\Normal(0, 1)$. LMLExplore has
-  the null, \texttt{oneSidedSubgaussianNull}.
-\end{example}
-
-\begin{example}[{\cite[§5.4]{LRR25}}]
-  \label{ex:symmetric}
+\begin{lemma}[the criterion for densities]
+  \label{lem:density-ratio}
+  \lean{ProbabilityTheory.isNumeraire_div_of_withDensity_mem_effectiveSet,
+    ProbabilityTheory.ripr_eq_withDensity_indicator}
+  \leanok
   \uses{thm:4.1}
-  For the symmetric laws on $\R$, the e-variables are the functions below $1 + \phi(Z)$ with $\phi$
-  odd, and for an alternative with density $q$ the numeraire is $2q(Z)/(q(Z) + q(-Z))$. LMLExplore
-  has the null, \texttt{invariantLaws}, and its e-variables, \texttt{isEVar\_invariantLaws\_iff}.
-\end{example}
+  Let $\Q$ be a probability measure with density $q$ with respect to a measure $\nu$, and let the
+  measure $\PP^*$ with density $r$ with respect to $\nu$ belong to the effective null of a null of
+  measures of mass at most one, with $r > 0$ $\Q$-almost surely. If $q / r$ is an e-variable, it is
+  the numeraire, and the reverse information projection has density $r \indic_{\{q > 0\}}$.
+\end{lemma}
 
-\begin{example}[{\cite[§5.5]{LRR25}}]
+\begin{proof}
+  \leanok
+  The measure $\Q$ is $\Q$-almost surely positive and finite, so that the measure with density
+  $1/(q/r)$ with respect to $\Q$, of density $q \cdot r/q \le r$ with respect to $\nu$, is setwise
+  below $\PP^*$; LMLExplore's \texttt{isNumeraire\_of\_smul\_withDensity\_inv\_le} concludes.
+\end{proof}
+
+\begin{proposition}[{\cite[§5.1]{LRR25}}]
+  \label{ex:param}
+  \lean{Larsson2025Numeraire.example_5_1, Larsson2025Numeraire.example_5_1_cauchy,
+    ProbabilityTheory.isNumeraire_pair_map, ProbabilityTheory.ripr_pair_map}
+  \leanok
+  \uses{lem:density-ratio}
+  Let $\Pcal = \{\Normal(1, 1), \Normal(-1, 1)\}$, with densities $p_1$ and $p_2$, and let $\Q$ be a
+  symmetric law with a Lebesgue density $q$. The numeraire is $2q/(p_1 + p_2)$ \cite[(5.1)]{LRR25},
+  and the RIPr has density $\frac12 (p_1 + p_2) \indic_{\{q > 0\}}$. For the standard Cauchy
+  alternative, the RIPr is the mixture $(\Normal(1, 1) + \Normal(-1, 1))/2$.
+
+  More generally, for a measurable involution $T$, a reference measure $\nu$ invariant under $T$, a
+  law $\PP$ with density $p$ and a law $\Q$ invariant under $T$ with density $q$, under which
+  $p + p \circ T > 0$ almost surely, the numeraire of $\{\PP, \PP \circ T^{-1}\}$ is
+  $2q/(p + p \circ T)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The paper uses Theorem~\ref{thm:4.7}; the proof here uses Lemma~\ref{lem:density-ratio} with the
+  mixture $(\PP + \PP \circ T^{-1})/2$, of density $(p + p \circ T)/2$, which is in the convex hull
+  of the null. The function $X = 2q/(p + p \circ T)$ is invariant under $T$, as $q$ is, so its
+  means under $\PP$ and $\PP \circ T^{-1}$ are equal, and their sum is
+  $\int (p + p \circ T) X \, d\nu \le 2 \int q \, d\nu = 2$.
+\end{proof}
+
+\begin{proposition}[{\cite[§5.2]{LRR25}}]
+  \label{ex:bdd-mean}
+  \lean{Larsson2025Numeraire.example_5_2, Larsson2025Numeraire.example_5_2_of_eq,
+    ProbabilityTheory.IsNumeraire.of_ae_le,
+    ProbabilityTheory.exists_mem_constraintBets_isNumeraire,
+    ProbabilityTheory.exists_isNumeraire_meanLeNull,
+    ProbabilityTheory.isNumeraire_meanLeNull_of_integral_eq_zero,
+    ProbabilityTheory.ripr_mem_meanLeNull_of_integral_eq_zero}
+  \leanok
+  \uses{cor:4.2}
+  Let $\Pcal$ be the laws on $[0, 1]$ with mean at most $\mu \in (0, 1/2)$ (LMLExplore's
+  \texttt{meanLeNull}) and $\Q$ the uniform law. There is $\lambda^* \in (0, 1/\mu)$ with
+  $(1 + \lambda^*(1 - \mu))/(1 - \lambda^* \mu) = e^{\lambda^*}$; for every such $\lambda^*$, the
+  numeraire is $1 + \lambda^*(Z - \mu)$, and the RIPr belongs to $\Pcal$.
+
+  More generally, for every $\mu > 0$ and every law $\Q$ on $[0, 1]$, the numeraire is a bet
+  $1 + \lambda(Z - \mu)$ with $\lambda \in [0, 1/\mu]$; for $\lambda \in [0, 1/\mu)$, it is the
+  numeraire iff $\E_{\Q}[(Z - \mu)/(1 + \lambda(Z - \mu))] = 0$ \cite[(5.2)]{LRR25}, and the RIPr
+  then belongs to $\Pcal$. For a null generated by finitely many measurable constraints and $\Q
+  \ll \Pcal$, the numeraire is a bet.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  An e-variable above the numeraire, almost surely finite, is a numeraire, since its ratios to the
+  other e-variables are smaller. Every e-variable for a null generated by constraints is
+  quasi-surely below a bet, by Theorem~3.1 of Larsson, Ramdas and Ruf, \emph{Testing hypotheses
+  generated by constraints} (LMLExplore's
+  \texttt{isEVar\_constraintNull\_iff} and \texttt{isEVar\_meanLeNull\_iff}, which prove the
+  conjecture of the remark of \cite[§5.2]{LRR25}), so the numeraire is a bet. Under the
+  first-order condition, the ratio of every bet $1 + k(Z - \mu)$ to $1 + \lambda(Z - \mu)$ has mean
+  $1 + (k - \lambda) \E_{\Q}[(Z - \mu)/(1 + \lambda(Z - \mu))] = 1$, so the bet is the numeraire,
+  and the measure of density $1/(1 + \lambda(Z - \mu))$ with respect to $\Q$ is a probability
+  measure with mean $\mu$.
+
+  For the uniform law, the paper maximizes the expected logarithm of the bets. Here the numeraire
+  is the bet of some $\lambda \in [0, 1/\mu]$, and the means of its ratios to the bets $1$ and
+  $Z/\mu$ are at most $1$. This excludes $\lambda = 1/\mu$, since $\E_{\Q}[\mu/Z] = \infty$, and
+  $\lambda = 0$, since $\E_{\Q}[Z/\mu] = 1/(2\mu) > 1$; with $G = \E_{\Q}[(Z - \mu)/(1 + \lambda(Z
+  - \mu))]$, it gives $-\lambda G \le 0$ and $(1/\mu - \lambda) G \le 0$, hence $G = 0$. Finally
+  $\E_{\Q}[1/(1 + \lambda(Z - \mu))] = 1 - \lambda G$ is
+  $\lambda^{-1} \log((1 + \lambda(1 - \mu))/(1 - \lambda\mu))$, which turns $G = 0$ into the
+  equation.
+\end{proof}
+
+\begin{proposition}[{\cite[§5.3]{LRR25}}]
+  \label{ex:subgaussian}
+  \lean{Larsson2025Numeraire.example_5_3,
+    ProbabilityTheory.isNumeraire_oneSidedSubgaussianNull_gaussianReal,
+    ProbabilityTheory.ripr_oneSidedSubgaussianNull_gaussianReal}
+  \leanok
+  \uses{cor:4.2}
+  For the $1$-sub-Gaussian laws with nonpositive mean (LMLExplore's
+  \texttt{oneSidedSubgaussianNull}) and the alternative $\Normal(\mu, 1)$, $\mu \ge 0$, the numeraire
+  is $e^{\mu Z - \mu^2/2}$ and the RIPr is $\Normal(0, 1)$. More generally, for the
+  $\sigma^2$-sub-Gaussian laws with nonpositive mean and the alternative $\Normal(\mu, \sigma^2)$, the
+  numeraire is $e^{\mu Z/\sigma^2 - \mu^2/(2\sigma^2)}$ and the RIPr is $\Normal(0, \sigma^2)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Corollary~\ref{cor:4.2} with the generators $e^{\ell Z - \sigma^2 \ell^2/2}$, $\ell \ge 0$: the
+  ratio of each generator to the candidate, and the inverse of the candidate, have mean $1$ under
+  $\Normal(\mu, \sigma^2)$, by the formula for its moment generating function. The RIPr, the measure
+  of density $e^{-\mu Z/\sigma^2 + \mu^2/(2\sigma^2)}$ with respect to $\Normal(\mu, \sigma^2)$, is
+  its exponential tilt, $\Normal(0, \sigma^2)$.
+\end{proof}
+
+\begin{proposition}[{\cite[§5.4]{LRR25}}]
+  \label{ex:symmetric}
+  \lean{Larsson2025Numeraire.example_5_4_isEVar_iff, Larsson2025Numeraire.example_5_4,
+    ProbabilityTheory.isNumeraire_invariantLaws, ProbabilityTheory.ripr_invariantLaws}
+  \leanok
+  \uses{lem:density-ratio}
+  For the symmetric laws on $\R$ (LMLExplore's \texttt{invariantLaws}), the e-variables are the
+  measurable functions below $1 + \phi(Z)$ for an odd function $\phi$. For an alternative with a
+  Lebesgue density $q$, the numeraire is $2q(Z)/(q(Z) + q(-Z))$ and the RIPr has density
+  $\frac12 (q(z) + q(-z)) \indic_{\{q(z) > 0\}}$. More generally, for a measurable involution $T$, a
+  reference measure $\nu$ invariant under $T$ and an alternative with density $q$, the numeraire of
+  the laws invariant under $T$ is $2q/(q + q \circ T)$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{isEVar\_invariantLaws\_iff} describes the e-variables as the measurable $X$
+  with $X(z) + X(T z) \le 2$; the odd function is $\phi(z) = (X(z) - X(-z))/2$. For the numeraire,
+  Lemma~\ref{lem:density-ratio} with the symmetrization of $\Q$, of density $(q + q \circ T)/2$,
+  which is a law invariant under $T$; the candidate satisfies $X(z) + X(T z) \le 2$.
+\end{proof}
+
+\begin{proposition}[{\cite[§5.5]{LRR25}}]
   \label{ex:expfam}
-  \uses{thm:4.7}
-  For a one-parameter exponential family $p_\theta = e^{\theta T - A(\theta)}$, the null
-  $\{p_\theta : \theta \in \Theta_0\}$ with smallest element $\theta^*$ and the alternative
-  $p_{\theta_1}$, $\theta_1 < \theta^*$, the RIPr is $p_{\theta^*}$.
-\end{example}
+  \lean{Larsson2025Numeraire.example_5_5, ProbabilityTheory.convexOn_cgf,
+    ConvexOn.map_add_sub_add_map_le, ProbabilityTheory.isNumeraire_expFamily_image,
+    ProbabilityTheory.ripr_expFamily_image}
+  \leanok
+  \uses{lem:density-ratio}
+  Let $p_\theta = e^{\theta T - A(\theta)}$ be a one-parameter exponential family with respect to a
+  measure $\mu$ (LMLExplore's \texttt{expFamily}, with $A$ the cumulant generating function of $T$),
+  $\Pcal = \{p_\theta : \theta \in \Theta_0\}$ with smallest parameter $\theta^*$, and the
+  alternative $p_{\theta_1}$ with $\theta_1 \le \theta^*$. The RIPr is $p_{\theta^*}$ and the
+  numeraire is $e^{(\theta_1 - \theta^*) T - A(\theta_1) + A(\theta^*)}$. Neither the
+  differentiability of $A$ nor the closedness of $\Theta_0$ is needed.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  The paper uses Theorem~\ref{thm:4.7}; the proof here uses Lemma~\ref{lem:density-ratio} with
+  $p_{\theta^*} \in \Pcal$. The mean of the candidate under $p_\theta$ is
+  $e^{A(\theta_1 + \theta - \theta^*) + A(\theta^*) - A(\theta_1) - A(\theta)}$, and
+  $A(\theta_1 + \theta - \theta^*) + A(\theta^*) \le A(\theta_1) + A(\theta)$ by the convexity of $A$,
+  which follows from Hölder's inequality, since $\theta_1 + \theta - \theta^*$ and $\theta^*$ lie
+  in $[\theta_1, \theta]$ and have the sum of its endpoints.
+\end{proof}
