@@ -17,7 +17,7 @@ This chapter follows Sections~6 and~7 of \cite{LRR25}.
     Larsson2025Numeraire.theorem_6_1_ae_eq, Larsson2025Numeraire.theorem_6_1_eq,
     Larsson2025Numeraire.theorem_6_1_formula}
   \leanok
-  \uses{def:renyi, def:3.1, lem:renyi-unique}
+  \uses{def:renyi, def:3.1, lem:renyi-proj, lem:renyi-density, lem:renyi-unique}
   For $\gamma > 1$, $\sup_{X \in \Ecal} \E_{\Q}[U(X)] = \frac{1}{1-\gamma} \exp((1 - \gamma)
   \inf_{\PP \in \Peff} R_{1/\gamma}(\Q \mid \PP))$ \cite[(6.3)]{LRR25}; the supremum and infimum
   are attained by $X^*_\gamma$ and $\PP^*_\gamma$ with $d\PP^*_\gamma/d\Q = (X^*_\gamma)^{-\gamma} /
@@ -28,18 +28,21 @@ This chapter follows Sections~6 and~7 of \cite{LRR25}.
 \end{theorem}
 
 \begin{proof}
-  Duality and attainment are LMLExplore's \texttt{maxUtility\_powerUtility\_eq\_iSup\_renyiDiv},
-  \texttt{exists\_isEVar\_mem\_effectiveSet\_rpow\_lintegral\_rnDeriv\_eq} and
-  \texttt{IsNumeraireFor.withDensity\_rpow\_neg\_mem\_effectiveSet}, with
-  $\E_{\Q}[(d\PP^a/d\Q)^{1 - 1/\gamma}] = \E_{\PP}[(d\Q/d\PP)^{1/\gamma}]$. Uniqueness is strict
-  concavity (Lemma~\ref{lem:renyi-unique}), and (6.4) inverts (6.2).
+  \leanok
+  The maximizer is Statlib's numeraire $X^*_\gamma$ of the power utility, and $\PP^*_\gamma$ is in
+  $\Peff$ by LMLExplore's \texttt{IsNumeraireFor.withDensity\_rpow\_neg\_mem\_effectiveSet}. As
+  $R_{1/\gamma}(\Q \mid \cdot)$ is a decreasing function of the affinity $\E_{\Q}[(d\PP/d\Q)^{1 -
+  1/\gamma}]$, $\PP^*_\gamma$ minimizes it (Lemma~\ref{lem:renyi-proj}). The value of the infimum is
+  $\frac{1}{1-\gamma}\exp(\log c) = \E_{\Q}[U(X^*_\gamma)]$ with $c = \E_{\Q}[(X^*_\gamma)^{1-\gamma}]$,
+  by Lemma~\ref{lem:renyi-density}, which also gives (6.4). Uniqueness is
+  Lemma~\ref{lem:renyi-unique}.
 \end{proof}
 
 \begin{lemma}[{\cite[Lemma 7.1]{LRR25}}]
   \label{lem:7.1}
   \lean{Larsson2025Numeraire.lemma_7_1}
   \leanok
-  \uses{lem:4.5, lem:envelope}
+  \uses{lem:envelope}
   With a reference measure $\mu$, if $f \ge p$ $\mu$-almost everywhere for every density $p$ of an
   element of $\Pcal$, then $f \ge p$ $\mu$-almost everywhere for every density $p$ of an element of
   $\Peff$. Hence the numeraire $q / p^*$ is at least the universal inference e-variable
@@ -47,5 +50,6 @@ This chapter follows Sections~6 and~7 of \cite{LRR25}.
 \end{lemma}
 
 \begin{proof}
-  Lemma~\ref{lem:envelope}.
+  \leanok
+  Lemma~\ref{lem:envelope}, which does not use Lemma~\ref{lem:4.5}.
 \end{proof}

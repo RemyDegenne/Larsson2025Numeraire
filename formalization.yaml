@@ -74,8 +74,10 @@ status:
     Corollaries 4.2 and 4.6); 20 sorries remain. The examples of Section 5 and the numbered
     examples are blueprint items, not headline results. Round of 2026-12-03: Section 2 is proved
     (Definition 2.1, Proposition 2.4 and its uniqueness, the four conditions of Theorem 2.6), with
-    the library-shaped log-optimality and boundedness in probability in ForLMLExplore/.
-  sorry_count: 16
+    the library-shaped log-optimality and boundedness in probability in ForLMLExplore/. Round of
+    2026-12-03: Theorem 6.1 (its five statements) and Lemma 7.1 are proved, with their library part
+    in ForLMLExplore/; 10 sorries remain.
+  sorry_count: 10
   sorry_in_definitions: 0
 
 automation:
@@ -261,30 +263,30 @@ alignment:
     - source: "thm:6.1 — Theorem 6.1, duality"
       lean: "Larsson2025Numeraire.theorem_6_1_duality"
       module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:6.1 — Theorem 6.1, attainment"
       lean: "Larsson2025Numeraire.theorem_6_1_exists"
       module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:6.1 — Theorem 6.1, uniqueness of the maximizer"
       lean: "Larsson2025Numeraire.theorem_6_1_ae_eq"
       module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:6.1 — Theorem 6.1, uniqueness of the minimizer"
       lean: "Larsson2025Numeraire.theorem_6_1_eq"
       module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:6.1 — Theorem 6.1, (6.4)"
       lean: "Larsson2025Numeraire.theorem_6_1_formula"
       module: "Larsson2025Numeraire.LRR2025.Theorem6_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "lem:7.1 — Lemma 7.1"
       lean: "Larsson2025Numeraire.lemma_7_1"
       module: "Larsson2025Numeraire.LRR2025.Lemma7_1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"

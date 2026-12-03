@@ -95,21 +95,109 @@ provide, at the generality of the literature. Its Lean code goes to
   $L^1(\Q)$, to the log-density of the RIPr by Theorem~\ref{thm:4.7} and Lemma~\ref{lem:4.5}.
 \end{lemma}
 
+\begin{lemma}
+  \label{lem:affinity-symm}
+  \lean{MeasureTheory.Measure.lintegral_rpow_rnDeriv_symm}
+  \leanok
+  For $\sigma$-finite measures $\mu$, $\nu$ and $a \in (0, 1)$, $\int (d\mu/d\nu)^a \, d\nu = \int
+  (d\nu/d\mu)^{1-a} \, d\mu$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Both are $\int p^a q^{1-a} \, d(\mu + \nu)$ for the densities $p$, $q$ of $\mu$, $\nu$ with
+  respect to $\mu + \nu$ (Statlib's \texttt{lintegral\_rpow\_rnDeriv\_add\_mul\_rpow\_rnDeriv\_add}).
+\end{proof}
+
+\begin{lemma}[{\cite[§6]{LRR25}}]
+  \label{lem:renyi-weak}
+  \lean{ProbabilityTheory.rpow_lintegral_rnDeriv_rpow_one_sub_inv_le}
+  \leanok
+  \uses{lem:affinity-symm}
+  For $\gamma > 1$, $\sigma$-finite $\Q$ and $\PP$, and a measurable $X \ge 0$ with $\E_{\PP}[X] \le
+  1$, $\E_{\Q}[(d\PP/d\Q)^{1 - 1/\gamma}]^\gamma \le \E_{\Q}[X^{1-\gamma}]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore's \texttt{rpow\_lintegral\_rnDeriv\_rpow\_inv\_le} (Hölder's inequality) and
+  Lemma~\ref{lem:affinity-symm}.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 6.1, (6.2), (6.4)]{LRR25}}]
+  \label{lem:renyi-density}
+  \lean{ProbabilityTheory.lintegral_rnDeriv_withDensity_inv_mul_rpow_neg,
+    ProbabilityTheory.ae_eq_rnDeriv_withDensity_inv_mul_rpow_neg}
+  \leanok
+  Let $\gamma > 1$, $X \ge 0$ measurable with $c = \E_{\Q}[X^{1-\gamma}] < \infty$, and $\PP^*$ the
+  measure with $d\PP^*/d\Q = X^{-\gamma}/c$. Then $\E_{\Q}[(d\PP^*/d\Q)^{1-1/\gamma}] = c^{1/\gamma}$,
+  and $X = (d\PP^*/d\Q)^{-1/\gamma} / \E_{\Q}[(d\PP^*/d\Q)^{1-1/\gamma}]$ $\Q$-almost surely, both
+  sides being $\infty$ where $X = \infty$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $X$ is $\Q$-almost surely positive as $c < \infty$. If $c = 0$, then $X = \infty$ and $\PP^* = 0$.
+  Otherwise $(X^{-\gamma}/c)^{1-1/\gamma} = X^{1-\gamma} c^{1/\gamma - 1}$ and $(X^{-\gamma}/c)^{-1/\gamma}
+  = X c^{1/\gamma}$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 6.1]{LRR25}}]
+  \label{lem:renyi-proj}
+  \lean{ProbabilityTheory.IsNumeraireFor.isMaxOn_lintegral_rnDeriv_rpow,
+    ProbabilityTheory.IsNumeraireFor.isMaxOn_powerUtility}
+  \leanok
+  \uses{lem:renyi-weak, lem:renyi-density}
+  For $\gamma > 1$ and the numeraire $X^*_\gamma$ of the power utility, which maximizes
+  $\E_{\Q}[U(X)]$ over the e-variables, the measure $\PP^*_\gamma$ of (6.2) maximizes
+  $\PP \mapsto \E_{\Q}[(d\PP/d\Q)^{1-1/\gamma}]$ over $\Peff$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $\PP \in \Peff$, Lemma~\ref{lem:renyi-weak} with $X = X^*_\gamma$ bounds the $\gamma$-th power of
+  the affinity of $\PP$ by $c = \E_{\Q}[(X^*_\gamma)^{1-\gamma}]$, which is that of $\PP^*_\gamma$ by
+  Lemma~\ref{lem:renyi-density}.
+\end{proof}
+
 \begin{lemma}[{\cite[Theorem 6.1]{LRR25}}]
   \label{lem:renyi-unique}
+  \lean{ProbabilityTheory.ae_eq_of_isMaxOn_powerUtility,
+    ProbabilityTheory.eq_of_isMaxOn_lintegral_rnDeriv_rpow,
+    ProbabilityTheory.eintegral_powerUtility_le_eintegral_powerUtility_iff,
+    ProbabilityTheory.lintegral_rpow_le_measure_univ_of_isMaxOn}
+  \leanok
   For $\gamma > 1$, the maximizer of $\E_{\Q}[U(X)]$ over the e-variables is $\Q$-almost surely unique,
   and $\PP \mapsto \E_{\Q}[(d\PP/d\Q)^{1-1/\gamma}]$ is strictly concave on the elements of $\Peff$
   absolutely continuous with respect to $\Q$.
 \end{lemma}
 
+\begin{proof}
+  \leanok
+  Maximizers $X$, $X'$ have the same finite moment $m = \E_{\Q}[X^{1-\gamma}] \le 1$, hence are
+  $\Q$-almost surely positive, and their midpoint is an e-variable. As $x \mapsto x^{1-\gamma}$ is
+  strictly convex on $(0, \infty]$, the midpoint would have a moment less than $m$ if $X \ne X'$ with
+  positive probability. Likewise, for maximizers $\PP, \PP' \ll \Q$ of the affinity, whose value is
+  finite, the midpoint $(\PP + \PP')/2$ is in the convex set $\Peff$, and strict concavity of $x
+  \mapsto x^{1-1/\gamma}$ on $[0, \infty)$ forces $d\PP/d\Q = d\PP'/d\Q$, hence $\PP = \PP'$.
+\end{proof}
+
 \begin{lemma}[{\cite[Lemma 7.1]{LRR25}}]
   \label{lem:envelope}
-  With a reference measure $\mu$, a measurable $f$ with $f \ge p$ $\mu$-almost everywhere for the
-  density $p$ of every element of $\Pcal$ satisfies the same for every element of $\Peff$.
+  \lean{ProbabilityTheory.rnDeriv_le_of_mem_effectiveSet,
+    ProbabilityTheory.isEVar_indicator_inv_mul_inv, ProbabilityTheory.rnDeriv_ripr_le}
+  \leanok
+  With a $\sigma$-finite reference measure $\mu$ dominating the ($\sigma$-finite) elements of
+  $\Pcal$, a measurable $f$ with $f \ge p$ $\mu$-almost everywhere for the density $p$ of every
+  element of $\Pcal$ satisfies the same for every element of $\Peff$; in particular $f$ bounds the
+  density of the RIPr.
 \end{lemma}
 
 \begin{proof}
-  If $p > (1 + \delta) f$ on a set $A$ with $0 < \mu(A) < \infty$, then $\indic_A / (f \mu(A))$ is
-  an e-variable, $\infty$ on $\{f = 0\}$, whose expectation under the element of $\Peff$ is more
-  than $1$.
+  \leanok
+  For a measurable set $B$, $\indic_B / (\mu(B) f)$, infinite on $B \cap \{f = 0\}$, is an
+  e-variable, since $p/f \le 1$ for the densities $p$ of the elements of $\Pcal$. If the density $p$
+  of an element of $\Peff$ exceeds $f$ on a set of positive $\mu$-measure, it does on a set $B$ with
+  $0 < \mu(B) < \infty$, as $\mu$ is $\sigma$-finite, and the expectation of that e-variable under
+  the element of $\Peff$ is at least $\mu(B)^{-1} \int_B p/f \, d\mu > 1$.
 \end{proof}

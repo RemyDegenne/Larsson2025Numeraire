@@ -18,10 +18,10 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R11 | The reverse information projection of a point null | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire.lean` |
 | R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
-| R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | todo | `ForLMLExplore/EValues/Utility/Power.lean` |
+| R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | proved | `ForLMLExplore/EValues/Utility/Power.lean`, `ForLMLExplore/MeasureTheory/Measure/Decomposition/RadonNikodym.lean` |
 | R14 | E-variables are bounded in probability exactly when they are almost surely finite | staged | S1 | proved | `ForLMLExplore/EValues/Numeraire/BoundedInProbability.lean` |
 | R15 | The numeraire under the conditional alternative and the general duality | staged | S2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
-| R16 | Upper envelopes of the densities of the null bound those of the effective null | staged | S3 | todo | `ForLMLExplore/EValues/EffectiveSet/Dominated.lean` |
+| R16 | Upper envelopes of the densities of the null bound those of the effective null | staged | S3 | proved | `ForLMLExplore/EValues/EffectiveSet/Dominated.lean` |
 | R17 | The ratio convention of the paper, the paper-local divergences, Definition 2.1 and Lemma 2.3 | paper | | proved | `LRR2025/Defs.lean`, `LRR2025/Definition2_1.lean`, `LRR2025/Lemma2_3.lean` |
 
 ## Notes
@@ -51,7 +51,14 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   probability measure, with the description gain of Corollary 4.10 and the `L¹(Q)` convergence of
   log-densities.
 - R13: EValues 1.3, first bullet, asks for the duality and the attainment; the port adds the
-  uniqueness of both optimizers and the formula (6.4).
+  uniqueness of both optimizers and the formula (6.4). It writes the affinity under `Q`,
+  `∫⁻ (dP/dQ) ^ (1 - γ⁻¹) ∂Q`, through `MeasureTheory.Measure.lintegral_rpow_rnDeriv_symm`, the
+  `ℝ≥0∞` form of Statlib's `integral_rpow_rnDeriv_symm`, which belongs next to LMLExplore's
+  `Measure.lintegral_rpow_rnDeriv_withDensity`; the densities use LMLExplore's form
+  `c⁻¹ * Y ^ (-γ)`. The uniqueness of the reverse Rényi projection holds in any convex set of finite
+  measures absolutely continuous with respect to `Q`.
+- R16: proved directly with the e-variable `1_B / (μ B f)`, not through Lemma 4.5 of [LRR25];
+  the members of the null need only be σ-finite.
 
 ## Proposed targets
 
