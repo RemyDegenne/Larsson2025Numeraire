@@ -14,6 +14,7 @@ public import Larsson2025Numeraire.LRR2025.Corollary4_2
 public import Larsson2025Numeraire.LRR2025.Corollary4_6
 public import Larsson2025Numeraire.LRR2025.Definition2_1
 public import Larsson2025Numeraire.LRR2025.Defs
+public import Larsson2025Numeraire.LRR2025.Example3_12
 public import Larsson2025Numeraire.LRR2025.Lemma2_3
 public import Larsson2025Numeraire.LRR2025.Lemma3_3
 public import Larsson2025Numeraire.LRR2025.Lemma4_5

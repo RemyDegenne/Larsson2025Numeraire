@@ -53,10 +53,21 @@ This chapter follows Section~3 of \cite{LRR25}.
 
 \begin{example}[{\cite[Example 3.12]{LRR25}}]
   \label{ex:3.12}
-  \uses{def:3.1}
+  \lean{Larsson2025Numeraire.example_3_12_effectiveSet,
+    Larsson2025Numeraire.example_3_12_isNumeraire, Larsson2025Numeraire.example_3_12_ripr}
+  \leanok
+  \uses{def:3.1, cor:3.15, cor:4.6}
   For a simple null $\{\PP_0\}$, $\Peff$ is the set of sub-probability measures setwise below
-  $\PP_0$.
+  $\PP_0$. If $\Q \ll \PP_0$, the numeraire is $X^* = d\Q/d\PP_0$ and the RIPr is $\PP_0^a$.
 \end{example}
+
+\begin{proof}
+  \leanok
+  The effective null is Corollary~\ref{cor:4.6} with a single member (LMLExplore's
+  \texttt{mem\_effectiveSet\_range\_iff}); it does not need $\Q \ll \PP_0$. The numeraire is
+  LMLExplore's \texttt{isNumeraire\_rnDeriv}, and the RIPr is Corollary~\ref{cor:3.15} with
+  $N = \emptyset$, where the factor $\Q(N^c)$ is one.
+\end{proof}
 
 \begin{theorem}[{\cite[Theorem 3.13]{LRR25}}]
   \label{thm:3.13}
