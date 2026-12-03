@@ -16,7 +16,7 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R8 | The power-utility duality with Rényi divergences and its attainment | exists | `ProbabilityTheory.maxUtility_powerUtility_eq_iSup_renyiDiv` | – | |
 | R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | PR #765 | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
 | R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
-| R11 | The reverse information projection of a point null | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire.lean` |
+| R11 | The reverse information projection of a point null | target | EValues 1.2 | PR #766 | `ForLMLExplore/EValues/Numeraire.lean` |
 | R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
 | R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | proved | `ForLMLExplore/EValues/Utility/Power.lean`, `ForLMLExplore/MeasureTheory/Measure/Decomposition/RadonNikodym.lean` |
 | R14 | E-variables are bounded in probability exactly when they are almost surely finite | staged | S1 | proved | `ForLMLExplore/EValues/Numeraire/BoundedInProbability.lean` |
@@ -59,6 +59,8 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   form (4.4), blueprint `lem:desc-gain`, remains.
 - R11: EValues 1.2 derives [LRR25, Corollary 3.15] for the numeraire; the reverse information
   projection is `Q Nᶜ • Q.withDensity (P₀.rnDeriv Q)`, which corrects the corollary (erratum E1).
+  PR #766 ports `ProbabilityTheory.ripr_singleton_eq_smul_withDensity`, the whole file, and
+  derives LMLExplore's `ripr_singleton_eq` from it as the case `N = ∅`.
 - R12: EValues 1.2, second bullet: at the generality it states, a convex null dominated by a
   probability measure, with the description gain of Corollary 4.10 and the `L¹(Q)` convergence of
   log-densities.
