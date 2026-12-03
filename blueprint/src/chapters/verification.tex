@@ -93,8 +93,11 @@ This chapter follows Section~4 of \cite{LRR25}.
 \end{theorem}
 
 \begin{proof}
-  The first equivalence is LMLExplore's \texttt{isNumeraire\_div\_rnDeriv\_iff}; the second is
-  Jensen's inequality one way and $t \to 0$ the other (Lemma~\ref{lem:ripr-dual}).
+  \leanok
+  \uses{lem:desc-gain}
+  Lemma~\ref{lem:desc-gain}, for a reference measure $\mu$ that need only be $\sigma$-finite and a
+  null of measures of mass at most one. The hypotheses $\Q \ll \Pcal$ and $\Q \ll \mu$ are not
+  used: they follow from $\Q \ll p^*$ and $p^* \in \Peff$.
 \end{proof}
 
 \begin{example}[{\cite[Example 4.9]{LRR25}}]
@@ -115,7 +118,11 @@ This chapter follows Section~4 of \cite{LRR25}.
 \end{corollary}
 
 \begin{proof}
-  Lemma~\ref{lem:entropy-min}.
+  \leanok
+  \uses{lem:entropy-min}
+  The maximum description gains are eventually finite, so that $\Q \ll p_n$ for large $n$, and
+  Lemma~\ref{lem:entropy-min} applies to the tail of the sequence. The hypothesis $\Q \ll \Pcal$ is
+  not used.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 4.11]{LRR25}}]
@@ -123,14 +130,15 @@ This chapter follows Section~4 of \cite{LRR25}.
   \lean{Larsson2025Numeraire.corollary_4_11, Larsson2025Numeraire.corollary_4_11_of_eq,
     Larsson2025Numeraire.corollary_4_11_klIntegral}
   \leanok
-  \uses{cor:4.10, lem:entropy-min}
+  \uses{cor:4.10, lem:kl-min}
   Under the assumptions of Corollary~\ref{cor:4.10}, if $H(\Q \mid p) < \infty$ for some $p \in
   \Pcal$ and $H(\Q \mid p_n) \to \inf_{p \in \Pcal} H(\Q \mid p)$, then $\log p_n \to \log p^*$ in
   $L^1(\Q)$; a minimizer is the RIPr; and $H(\Q \mid p^*) = \inf_{p \in \Pcal} H(\Q \mid p)$.
 \end{corollary}
 
 \begin{proof}
-  $H(\Q \mid p_n \leadsto \Pcal) = H(\Q \mid p_n) - \inf_p H(\Q \mid p)$ for large $n$;
-  Corollary~\ref{cor:4.10}, and the $L^1(\Q)$ convergence of the log-densities gives that of the
-  relative entropies (Lemma~\ref{lem:entropy-min}).
+  \leanok
+  \uses{lem:kl-min}
+  Lemma~\ref{lem:kl-min}, with $\inf_{p \in \Pcal} H(\Q \mid p) \le H(\Q \mid p) < \infty$. The
+  hypothesis $\Q \ll \Pcal$ is not used: a finite relative entropy gives it.
 \end{proof}

@@ -7,6 +7,7 @@ module
 
 public import Statlib.EValues.RIPr
 public import LMLExplore.MeasureTheory.Measure.AbsolutelyContinuousSet
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Duality
 
 /-!
 # Theorem 4.7: finding the reverse information projection with a reference measure
@@ -44,7 +45,9 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {S : Set (Measure Ω)} {Q : Mea
 member `R` of the effective null equivalent to `Q`, the following are equivalent: `R` is the
 reverse information projection; `E_Q[p / r] ≤ 1` for every `P ∈ S`; and
 `E_Q[log (((1 - t) r + t p) / r)] ≤ 0` for every `t ∈ (0, 1)` and every `P ∈ S`, with `p` and `r`
-the densities of `P` and `R` with respect to `μ`. -/
+the densities of `P` and `R` with respect to `μ`. The hypotheses that `Q` is absolutely continuous
+with respect to `S` and to `μ` are not needed: they follow from `Q ≪ R` and `R` in the effective
+null (`ProbabilityTheory.tfae_eq_ripr_of_dominated`, which holds for a σ-finite `μ`). -/
 theorem theorem_4_7 {μ : Measure Ω} [IsProbabilityMeasure μ] (hS : ∀ P ∈ S, IsProbabilityMeasure P)
     (hQS : Q.AbsolutelyContinuousSet S) (hQμ : Q ≪ μ) (hSμ : ∀ P ∈ S, P ≪ μ) {R : Measure Ω}
     (hR : R ∈ effectiveSet S) (hRQ : R ≪ Q) (hQR : Q ≪ R) :
@@ -53,6 +56,9 @@ theorem theorem_4_7 {μ : Measure Ω} [IsProbabilityMeasure μ] (hS : ∀ P ∈ 
       ∀ P ∈ S, ∀ t ∈ Ioo (0 : ℝ≥0∞) 1,
         ∫ᵉ ω, ENNReal.log (((1 - t) * R.rnDeriv μ ω + t * P.rnDeriv μ ω) / R.rnDeriv μ ω) ∂Q
           ≤ 0] := by
-  sorry
+  -- `hQS` and `hQμ` follow from `hR` and `hQR`; they stay in the statement, as in the paper
+  have _ := hQS
+  have _ := hQμ
+  exact tfae_eq_ripr_of_dominated (fun P hP ↦ (hS P hP).measure_univ.le) hSμ hR hRQ hQR
 
 end Larsson2025Numeraire

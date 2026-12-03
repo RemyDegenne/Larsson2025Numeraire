@@ -15,9 +15,9 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R7 | The dominated criterion `E_Q[p / p*] ≤ 1` for the numeraire | exists | `ProbabilityTheory.isNumeraire_div_rnDeriv_iff` | – | |
 | R8 | The power-utility duality with Rényi divergences and its attainment | exists | `ProbabilityTheory.maxUtility_powerUtility_eq_iSup_renyiDiv` | – | |
 | R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | PR #765 | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
-| R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
+| R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R11 | The reverse information projection of a point null | target | EValues 1.2 | PR #766 | `ForLMLExplore/EValues/Numeraire.lean` |
-| R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | todo | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
+| R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
 | R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | PR #767 | `ForLMLExplore/EValues/Utility/Power.lean`, `ForLMLExplore/MeasureTheory/Measure/Decomposition/RadonNikodym.lean` |
 | R14 | E-variables are bounded in probability exactly when they are almost surely finite | staged | S1 | proved | `ForLMLExplore/EValues/Numeraire/BoundedInProbability.lean` |
 | R15 | The numeraire under the conditional alternative and the general duality | staged | S2 | proved | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
@@ -61,14 +61,26 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   mass at most one and without assuming `Q ≪ S`, which follows; the converse goes through the
   midpoint of `R` and `ripr Q S` (`eq_of_eintegral_log_rnDeriv_midpoint_nonpos`, with R9's
   inequality of arithmetic and geometric means) instead of the limit `t → 0`. The description-gain
-  form (4.4), blueprint `lem:desc-gain`, remains.
+  form (4.4) needs the limit `t → 0`, with Fatou's lemma
+  (`lintegral_le_one_iff_forall_eintegral_log_nonpos`), and the reference-measure criterion of
+  Theorem 4.7 is `tfae_eq_ripr_of_dominated`, for a σ-finite `μ`, members of mass at most one, and
+  without the paper's `Q ≪ S` and `Q ≪ μ`, which follow from `Q ≪ R`.
 - R11: EValues 1.2 derives [LRR25, Corollary 3.15] for the numeraire; the reverse information
   projection is `Q Nᶜ • Q.withDensity (P₀.rnDeriv Q)`, which corrects the corollary (erratum E1).
   PR #766 ports `ProbabilityTheory.ripr_singleton_eq_smul_withDensity`, the whole file, and
   derives LMLExplore's `ripr_singleton_eq` from it as the case `N = ∅`.
 - R12: EValues 1.2, second bullet: at the generality it states, a convex null dominated by a
   probability measure, with the description gain of Corollary 4.10 and the `L¹(Q)` convergence of
-  log-densities.
+  log-densities. Proved for a σ-finite `μ` and members of mass at most one, with the description
+  gains bounded only over the members `P'` with `Q ≪ P'` and without `Q ≪ S`
+  (`tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr`), and Corollary 4.11 in three
+  lemmas (`tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr_of_klIntegral`,
+  `rnDeriv_ae_eq_rnDeriv_ripr_of_klIntegral_eq`, `klIntegral_ripr_eq_iInf`). It uses R10's
+  `tfae_eq_ripr_of_dominated`, so it ports after it. The file also has general lemmas that belong
+  elsewhere in LMLExplore: the inequality (4.5) (`Real.min_abs_log_sq_div_nine_le_log`),
+  completeness for the `L¹` distance of functions that need not be integrable
+  (`MeasureTheory.exists_tendsto_lintegral_abs_sub_of_cauchy`) and Fatou's lemma for the extended
+  integral (`MeasureTheory.eintegral_le_liminf_eintegral`).
 - R13: EValues 1.3, first bullet, asks for the duality and the attainment; the port adds the
   uniqueness of both optimizers and the formula (6.4). It writes the affinity under `Q`,
   `∫⁻ (dP/dQ) ^ (1 - γ⁻¹) ∂Q`, through `MeasureTheory.Measure.lintegral_rpow_rnDeriv_symm`, the

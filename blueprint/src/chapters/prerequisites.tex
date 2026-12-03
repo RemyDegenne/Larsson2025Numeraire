@@ -98,17 +98,29 @@ provide, at the generality of the literature. Its Lean code goes to
 
 \begin{lemma}[{\cite[Theorem 4.7]{LRR25}}]
   \label{lem:desc-gain}
-  With a reference measure, for $R \in \Peff$ equivalent to $\Q$ with density $r$, $R$ is the RIPr
-  iff $\E_{\Q}[\log(((1-t) r + t p)/r)] \le 0$ for every $t \in (0, 1)$ and $P \in \Pcal$ with
-  density $p$.
+  \lean{ProbabilityTheory.lintegral_le_one_of_forall_eintegral_log_nonpos,
+    ProbabilityTheory.eintegral_log_one_sub_add_mul_nonpos,
+    ProbabilityTheory.lintegral_le_one_iff_forall_eintegral_log_nonpos,
+    ProbabilityTheory.tfae_eq_ripr_of_dominated}
+  \leanok
+  For a probability measure $\Q$, $\E_{\Q}[f] \le 1$ iff $\E_{\Q}[\log(1 - t + t f)] \le 0$ for every
+  $t \in (0, 1)$. Hence, for a null of measures of mass at most one dominated by a $\sigma$-finite
+  measure, and $R \in \Peff$ equivalent to $\Q$ with density $r$, $R$ is the RIPr iff $\E_{\Q}[p/r]
+  \le 1$ for every $P \in \Pcal$ with density $p$, iff $\E_{\Q}[\log(((1-t) r + t p)/r)] \le 0$ for
+  every $t \in (0, 1)$ and $P \in \Pcal$.
 \end{lemma}
 
 \begin{proof}
-  The condition follows from $\E_{\Q}[p/r] \le 1$ by Jensen's inequality. Conversely, $\log y \ge
-  1 - 1/y$ and $-\log y \le 1/y - 1$ give
-  $\E_{\Q}[(p/r - 1)^+ / (1 + t(p/r - 1)^+)] \le (1 - t)^{-1} \E_{\Q}[(1 - p/r)^+]$, and $t \to
-  0$ gives $\E_{\Q}[p/r] \le 1$ by monotone convergence. Then $q/r$ is the numeraire
-  (\texttt{isNumeraire\_div\_rnDeriv\_iff}).
+  \leanok
+  \uses{lem:ripr-dual}
+  The condition follows from $\E_{\Q}[f] \le 1$ by Jensen's inequality. Conversely, $f < \infty$
+  almost surely, as the negative parts of the logarithms are bounded, and $\log y \ge 1 - 1/y$ and
+  $-\log y \le 1/y - 1$ give $\E_{\Q}[(f - 1)^+ / (1 + t(f - 1)^+)] \le (1 - t)^{-1} \E_{\Q}[(1 -
+  f)^+]$; $t \to 0$ and Fatou's lemma give $\E_{\Q}[(f - 1)^+] \le \E_{\Q}[(1 - f)^+]$, that is
+  $\E_{\Q}[f] \le 1$. For the RIPr, $\E_{\Q}[p/r] = \E_{\Q}[dP/dR] \le 1$
+  (Lemma~\ref{lem:ripr-dual}); conversely, $\E_{\Q}[p/r] \le 1$ on $\Pcal$ makes $q/r$ the numeraire
+  (LMLExplore's \texttt{isNumeraire\_div\_rnDeriv\_iff}), whose RIPr $\Q$ with density $r/q$ is
+  $R$. With $f = p/r$, $((1-t) r + t p)/r = 1 - t + t f$ $\Q$-almost surely.
 \end{proof}
 
 \begin{lemma}[{\cite[Theorem 3.13]{LRR25}}]
@@ -155,13 +167,94 @@ provide, at the generality of the literature. Its Lean code goes to
   \PP_0(N) = 0$. Off $N$, $1/X^* = d\PP_0/d\Q^* = \Q(N^c)\, d\PP_0/d\Q$, $\Q$-almost surely.
 \end{proof}
 
-\begin{lemma}[{\cite[Corollaries 4.10 and 4.11]{LRR25}}]
-  \label{lem:entropy-min}
-  For $t > 0$, $\frac19(|\log t| \wedge |\log t|^2) \le \log\frac{2 + t + t^{-1}}{4}$
-  \cite[(4.5)]{LRR25}. For a convex dominated null, $\E_{\Q}|\log p_m - \log p_n| \le 9(H_m + H_n) +
-  3\sqrt{H_m + H_n}$ with $H_n$ the maximum description gains, so the log-densities converge in
-  $L^1(\Q)$, to the log-density of the RIPr by Theorem~\ref{thm:4.7} and Lemma~\ref{lem:4.5}.
+\begin{lemma}[{\cite[(4.5)]{LRR25}}]
+  \label{lem:log-ineq}
+  \lean{Real.min_abs_sq_div_nine_le_log, Real.min_abs_log_sq_div_nine_le_log,
+    Real.min_abs_log_sub_sq_div_nine_le_log_add_log, Real.abs_le_add_min_abs_sq_div,
+    ENNReal.midpoint_div_eq_ofReal, ENNReal.ofReal_min_abs_log_sub_sq_div_nine_le,
+    ProbabilityTheory.lintegral_min_abs_log_sub_sq_div_nine_le}
+  \leanok
+  For $t > 0$, $\frac19(|\log t| \wedge |\log t|^2) \le \log\frac{2 + t + t^{-1}}{4}$. Hence, for
+  functions $a$, $b$ positive and finite $\Q$-almost surely, with $m = (a + b)/2$ and $u = \log a -
+  \log b$, $\frac19 \E_{\Q}[|u| \wedge u^2] \le \E_{\Q}[\log(m/a)] + \E_{\Q}[\log(m/b)]$; and
+  $|u| \le \eta + (|u| \wedge u^2)/\eta$ for $0 < \eta \le 1$.
 \end{lemma}
+
+\begin{proof}
+  \leanok
+  With $a = |\log t|$, $t + t^{-1} = e^a + e^{-a} \ge 2 + a^2/2$, so that the right-hand side is at
+  least $\log(1 + a^2/8) \ge a^2/(8 + a^2) \ge (a \wedge a^2)/9$ for $a \le 8$; for $a \ge 8$ it is
+  at least $a - \log 4 \ge a/9$. (The paper argues with the second derivative.) The logarithms
+  $\log(m/a)$ and $\log(m/b)$ are at least $-\log 2$, so that their expectations add up.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:l1-cauchy}
+  \lean{MeasureTheory.exists_tendsto_lintegral_abs_sub_of_cauchy,
+    MeasureTheory.exists_seq_tendsto_ae_of_tendsto_lintegral_abs_sub,
+    MeasureTheory.eintegral_le_liminf_eintegral}
+  \leanok
+  Real functions $f_n$ with $\E_{\mu}|f_m - f_n| \to 0$ as $m, n \to \infty$, not necessarily
+  integrable, converge to some $g$ with $\E_{\mu}|f_n - g| \to 0$, and almost everywhere along a
+  subsequence. Fatou's lemma holds for the extended integral of functions bounded below by a
+  constant under a finite measure.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The differences $f_n - f_{N}$ are eventually integrable and Cauchy in $L^1(\mu)$, which is
+  complete; convergence in $L^1$ gives convergence in measure, hence an almost everywhere convergent
+  subsequence. For Fatou's lemma, apply Statlib's reverse Fatou lemma to $-f_n$.
+\end{proof}
+
+\begin{lemma}[{\cite[Corollary 4.10]{LRR25}}]
+  \label{lem:entropy-min}
+  \lean{ProbabilityTheory.tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr,
+    ProbabilityTheory.rnDeriv_smul_add_smul,
+    ProbabilityTheory.withDensity_absolutelyContinuous_withDensity}
+  \leanok
+  Let $\Pcal$ be a convex null of measures of mass at most one dominated by a $\sigma$-finite measure
+  $\mu$, and $\Q$ a probability measure. If $p_n \in \Pcal$ have $\Q \ll p_n$ and $\E_{\Q}[\log(p'/p_n)]
+  \le H_n$ for every $p' \in \Pcal$ with $\Q \ll p'$, with $H_n \to 0$, then $\log p_n \to \log p^*$
+  in $L^1(\Q)$, $p^*$ the density of the RIPr.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:log-ineq, lem:l1-cauchy, lem:desc-gain, lem:4.5}
+  With the midpoint $(p_m + p_n)/2 \in \Pcal$, Lemma~\ref{lem:log-ineq} gives
+  $\frac19\E_{\Q}[|u| \wedge u^2] \le H_m + H_n$ for $u = \log p_m - \log p_n$, hence $\E_{\Q}|u| \le
+  \eta + 9(H_m + H_n)/\eta$: the log-densities are Cauchy in $L^1(\Q)$ and converge to some $g$,
+  almost surely along a subsequence (Lemma~\ref{lem:l1-cauchy}). The density $p^* = e^g
+  \indic_{\{q > 0\}}$ is an almost everywhere limit of the densities $p_{n_k} \indic_{\{q > 0\}}$ of
+  members of $\Peff$, so it is the density of a member of $\Peff$ (Lemma~\ref{lem:4.5}), which is
+  equivalent to $\Q$. Since $(1-t) p_n + t p \in \Pcal$, Fatou's lemma gives
+  $\E_{\Q}[\log(1 - t + t p/p^*)] \le \liminf H_{n_k} = 0$ for $t \in (0,1)$ and $p \in \Pcal$, and
+  $p^*$ is the RIPr by Lemma~\ref{lem:desc-gain}.
+\end{proof}
+
+\begin{lemma}[{\cite[Corollary 4.11]{LRR25}}]
+  \label{lem:kl-min}
+  \lean{ENNReal.log_div_eq_coe, ProbabilityTheory.klIntegral_eq_eintegral_log_rnDeriv_div,
+    ProbabilityTheory.eintegral_log_rnDeriv_div_eq_klIntegral_sub,
+    ProbabilityTheory.tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr_of_klIntegral,
+    ProbabilityTheory.rnDeriv_ae_eq_rnDeriv_ripr_of_klIntegral_eq,
+    ProbabilityTheory.klIntegral_ripr_eq_iInf}
+  \leanok
+  For $\Pcal$ and $\Q$ as in Lemma~\ref{lem:entropy-min} with $I = \inf_{p \in \Pcal} H(\Q \mid p) <
+  \infty$: if $p_n \in \Pcal$ have $H(\Q \mid p_n) \to I$, then $\log p_n \to \log p^*$ in $L^1(\Q)$;
+  a $p' \in \Pcal$ with $H(\Q \mid p') = I$ is $p^*$ $\Q$-almost surely; and $H(\Q \mid p^*) = I$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:entropy-min, thm:3.6}
+  For $\Q \ll p$, $\Q \ll p'$ and $H(\Q \mid p) < \infty$, $\E_{\Q}[\log(p'/p)] = H(\Q \mid p) -
+  H(\Q \mid p') \le H(\Q \mid p) - I$, which tends to $0$ along the sequence: apply
+  Lemma~\ref{lem:entropy-min}. A minimizer is the constant sequence. Finally $H(\Q \mid p^*) \le I$
+  by strong duality, as $\Pcal \subseteq \Peff$, and along a minimizing sequence $H(\Q \mid p_n) -
+  H(\Q \mid p^*) = \E_{\Q}[\log(p^*/p_n)] \le \E_{\Q}|\log p_n - \log p^*| \to 0$.
+\end{proof}
 
 \begin{lemma}
   \label{lem:affinity-symm}

@@ -6,6 +6,7 @@ public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.BoundedInProbability
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Density
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Duality
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.EntropyMinimizing
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.ExponentialFamily
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Involution
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.LogOptimal

@@ -44,6 +44,12 @@ when `∫ log (dP/dR) ∂Q ≤ 0` for every such `P` [LRR25, Theorem 3.6]. Here 
   [LRR25, Theorem 3.13, (3.6)].
 * `ProbabilityTheory.IsNumeraire.tfae_eq_ripr`: **the dual characterizations of the reverse
   information projection, for any alternative** [LRR25, Theorem 3.13].
+* `ProbabilityTheory.lintegral_le_one_iff_forall_eintegral_log_nonpos`: for a probability measure
+  `Q`, `∫⁻ f ∂Q ≤ 1` exactly when `∫ log (1 - t + t f) ∂Q ≤ 0` for every `t ∈ (0, 1)`
+  [LRR25, Theorem 4.7].
+* `ProbabilityTheory.tfae_eq_ripr_of_dominated`: **the reverse information projection with a
+  reference measure** [LRR25, Theorem 4.7]: with densities with respect to a reference measure,
+  the dual conditions need only be checked on the members of the null.
 
 ## Implementation notes
 
@@ -54,6 +60,12 @@ densities of `M` are `u = (1 + g) / 2` and `u / g`, the two conditions add up to
 `∫ log (u² / g) ∂Q ≤ 0`, and `u² / g ≥ 1`, with equality only where `g = 1`
 (`ENNReal.one_le_midpoint_div_mul_midpoint_div`), as in the uniqueness of log-optimal
 e-variables (`ProbabilityTheory.ae_eq_of_setEIntegral_log_div_nonpos`).
+
+With a reference measure, the conditions are checked only on the members of the null, and the
+logarithmic condition along segments, `∫ log (1 - t + t p / r) ∂Q ≤ 0` for `t ∈ (0, 1)`, is
+concave in `p`, so that it does not pass from the null to the effective null. There the paper's
+argument `t → 0` is needed: it gives the linear condition `∫⁻ p / r ∂Q ≤ 1`, which does
+(`ProbabilityTheory.lintegral_le_one_of_forall_eintegral_log_nonpos`).
 
 ## References
 
@@ -76,6 +88,205 @@ measure is at most `1` has a nonpositive expected logarithm. -/
 lemma eintegral_log_nonpos_of_lintegral_le_one [IsProbabilityMeasure Q] {f : Ω → ℝ≥0∞}
     (hf : AEMeasurable f Q) (h : ∫⁻ ω, f ω ∂Q ≤ 1) : ∫ᵉ ω, ENNReal.log (f ω) ∂Q ≤ 0 :=
   (Utility.eintegral_le_map logUtility hf).trans (ENNReal.log_le_zero_iff.mpr h)
+
+/-! ### The derivative of the expected logarithm along a segment -/
+
+section Segment
+
+open Filter
+open scoped Topology
+
+/-- For `t ≥ 0`, `t (x - 1)⁺ / (1 + t (x - 1)⁺) ≤ log (1 - t + t x)⁺`: `log y ≥ 1 - 1 / y`. -/
+private lemma mul_posPart_div_le_log {t x : ℝ} (ht : 0 ≤ t) :
+    t * max (x - 1) 0 / (1 + t * max (x - 1) 0) ≤ max (Real.log (1 - t + t * x)) 0 := by
+  rcases le_or_gt x 1 with h | h
+  · simp [max_eq_right (sub_nonpos.mpr h)]
+  · rw [max_eq_left (sub_pos.mpr h).le]
+    have hy : 0 < 1 + t * (x - 1) := by positivity
+    refine le_max_of_le_left ?_
+    have := Real.one_sub_inv_le_log_of_pos hy
+    have h_eq : 1 - t + t * x = 1 + t * (x - 1) := by ring
+    rw [h_eq]
+    refine le_trans (le_of_eq ?_) this
+    field_simp
+    ring
+
+/-- For `t ∈ [0, 1)` and `x ≥ 0`, `log (1 - t + t x)⁻ ≤ t (1 - x)⁺ / (1 - t)`:
+`-log y ≤ 1 / y - 1`. -/
+private lemma neg_log_le_mul_posPart_div {t x : ℝ} (ht : 0 ≤ t) (hx : 0 ≤ x) (ht1 : t < 1) :
+    max (-Real.log (1 - t + t * x)) 0 ≤ t * max (1 - x) 0 / (1 - t) := by
+  have h1t : 0 < 1 - t := by linarith
+  rcases le_or_gt 1 x with h | h
+  · rw [max_eq_right (sub_nonpos.mpr h)]
+    simp only [mul_zero, zero_div, max_le_iff, le_refl, and_true, neg_nonpos]
+    exact Real.log_nonneg (by nlinarith)
+  · rw [max_eq_left (sub_pos.mpr h).le]
+    have hy0 : 0 < 1 - t + t * x := by nlinarith
+    refine max_le ?_ (by positivity)
+    have := Real.log_le_sub_one_of_pos (inv_pos.mpr hy0)
+    rw [Real.log_inv] at this
+    refine this.trans ?_
+    rw [inv_eq_one_div, div_sub_one hy0.ne', div_le_div_iff₀ hy0 h1t]
+    nlinarith [mul_nonneg (mul_nonneg ht (sub_pos.mpr h).le) (mul_nonneg ht hx)]
+
+private lemma one_sub_add_mul_ofReal {t x : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (hx : 0 ≤ x) :
+    1 - ENNReal.ofReal t + ENNReal.ofReal t * ENNReal.ofReal x =
+      ENNReal.ofReal (1 - t + t * x) := by
+  rw [ENNReal.ofReal_add (by linarith) (by positivity), ENNReal.ofReal_mul ht,
+    ENNReal.ofReal_sub _ ht, ENNReal.ofReal_one]
+
+/-- **The derivative of the expected logarithm along a segment** [LRR25, Theorem 4.7, (4.4)]. For a
+probability measure `Q`, a function `f` with `∫ log (1 - t + t f) ∂Q ≤ 0` for every `t ∈ (0, 1)`
+has `∫⁻ f ∂Q ≤ 1`. The bounds `log y ≥ 1 - 1 / y` and `-log y ≤ 1 / y - 1` give
+`∫ (f - 1)⁺ / (1 + t (f - 1)⁺) ∂Q ≤ (1 - t)⁻¹ ∫ (1 - f)⁺ ∂Q`, and `t → 0` with Fatou's lemma
+gives `∫ (f - 1)⁺ ∂Q ≤ ∫ (1 - f)⁺ ∂Q`. -/
+lemma lintegral_le_one_of_forall_eintegral_log_nonpos [IsProbabilityMeasure Q] {f : Ω → ℝ≥0∞}
+    (hf : AEMeasurable f Q)
+    (h : ∀ t ∈ Ioo (0 : ℝ≥0∞) 1, ∫ᵉ ω, ENNReal.log (1 - t + t * f ω) ∂Q ≤ 0) :
+    ∫⁻ ω, f ω ∂Q ≤ 1 := by
+  have key (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) :
+      ∫⁻ ω, (ENNReal.log (1 - ENNReal.ofReal t + ENNReal.ofReal t * f ω)).toENNReal ∂Q ≤
+        ∫⁻ ω, (-ENNReal.log (1 - ENNReal.ofReal t + ENNReal.ofReal t * f ω)).toENNReal ∂Q :=
+    eintegral_nonpos_iff_lintegral_le.mp
+      (h _ ⟨ENNReal.ofReal_pos.mpr ht0, ENNReal.ofReal_lt_one.mpr ht1⟩)
+  -- Step 1: `f` is almost surely finite, as the negative parts are bounded.
+  have hfin : ∀ᵐ ω ∂Q, f ω ≠ ∞ := by
+    have k := key 2⁻¹ (by norm_num) (by norm_num)
+    have h_rhs : ∫⁻ ω, (-ENNReal.log (1 - ENNReal.ofReal 2⁻¹ + ENNReal.ofReal 2⁻¹ * f ω)).toENNReal
+        ∂Q ≠ ∞ := by
+      refine ne_top_of_le_ne_top (b := ∫⁻ _, ENNReal.ofReal (Real.log 2) ∂Q) (by simp)
+        (lintegral_mono fun ω ↦ ?_)
+      have h_ge : ENNReal.ofReal 2⁻¹ ≤ 1 - ENNReal.ofReal 2⁻¹ + ENNReal.ofReal 2⁻¹ * f ω := by
+        refine le_trans (le_of_eq ?_) le_self_add
+        rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by norm_num)]
+        norm_num
+      have := ENNReal.log_le_log h_ge
+      rw [ENNReal.log_ofReal_of_pos (by norm_num), Real.log_inv] at this
+      refine (EReal.toENNReal_le_toENNReal ?_).trans_eq (EReal.real_coe_toENNReal _)
+      rw [EReal.neg_le]
+      exact_mod_cast this
+    have h_lhs : ∫⁻ ω, (ENNReal.log (1 - ENNReal.ofReal 2⁻¹ + ENNReal.ofReal 2⁻¹ * f ω)).toENNReal
+        ∂Q ≠ ∞ := ne_top_of_le_ne_top h_rhs k
+    rw [ae_iff]
+    by_contra h0
+    refine h_lhs (lintegral_eq_top_of_measure_eq_top_ne_zero (by fun_prop) fun h' ↦ h0 ?_)
+    refine measure_mono_null (fun ω hω ↦ ?_) h'
+    simp only [ne_eq, Decidable.not_not, mem_ofPred_eq] at hω ⊢
+    rw [hω, ENNReal.mul_top (by norm_num), add_top, ENNReal.log_top]
+    rfl
+  -- Step 2: for `t ∈ (0, 1)`, `∫ (x - 1)⁺ / (1 + t (x - 1)⁺) ≤ (1 - t)⁻¹ ∫ (1 - x)⁺`, `x = f`.
+  set x : Ω → ℝ := fun ω ↦ (f ω).toReal with hx_def
+  have hx_meas : AEMeasurable x Q := hf.ennreal_toReal
+  have hx0 (ω : Ω) : 0 ≤ x ω := ENNReal.toReal_nonneg
+  set a : ℝ → Ω → ℝ≥0∞ := fun t ω ↦
+    ENNReal.ofReal (max (x ω - 1) 0 / (1 + t * max (x ω - 1) 0)) with ha_def
+  set B : ℝ≥0∞ := ∫⁻ ω, ENNReal.ofReal (max (1 - x ω) 0) ∂Q with hB_def
+  have hB : B ≤ 1 := by
+    calc B ≤ ∫⁻ _, 1 ∂Q := lintegral_mono fun ω ↦ by
+          rw [← ENNReal.ofReal_one]
+          exact ENNReal.ofReal_le_ofReal (max_le (by linarith [hx0 ω]) zero_le_one)
+    _ = 1 := by simp
+  have step2 (t : ℝ) (ht0 : 0 < t) (ht1 : t < 1) :
+      ∫⁻ ω, a t ω ∂Q ≤ B * (ENNReal.ofReal (1 - t))⁻¹ := by
+    have h1t : 0 < 1 - t := by linarith
+    have k := key t ht0 ht1
+    have h_lhs : ∫⁻ ω, ENNReal.ofReal t * a t ω ∂Q ≤
+        ∫⁻ ω, (ENNReal.log (1 - ENNReal.ofReal t + ENNReal.ofReal t * f ω)).toENNReal ∂Q := by
+      refine lintegral_mono_ae ?_
+      filter_upwards [hfin] with ω hω
+      rw [← ENNReal.ofReal_toReal hω, one_sub_add_mul_ofReal ht0.le ht1.le (hx0 ω),
+        ENNReal.log_ofReal_of_pos (by nlinarith [hx0 ω]), EReal.real_coe_toENNReal, ha_def,
+        ← ENNReal.ofReal_mul ht0.le, ← mul_div_assoc]
+      refine (ENNReal.ofReal_le_ofReal (mul_posPart_div_le_log ht0.le)).trans_eq ?_
+      rw [ENNReal.ofReal_max, ENNReal.ofReal_zero, max_eq_left zero_le]
+    have h_rhs : ∫⁻ ω, (-ENNReal.log (1 - ENNReal.ofReal t + ENNReal.ofReal t * f ω)).toENNReal ∂Q
+        ≤ ∫⁻ ω, ENNReal.ofReal t * (ENNReal.ofReal (max (1 - x ω) 0) * (ENNReal.ofReal (1 - t))⁻¹)
+          ∂Q := by
+      refine lintegral_mono_ae ?_
+      filter_upwards [hfin] with ω hω
+      rw [← ENNReal.ofReal_toReal hω, one_sub_add_mul_ofReal ht0.le ht1.le (hx0 ω),
+        ENNReal.log_ofReal_of_pos (by nlinarith [hx0 ω]), ← EReal.coe_neg,
+        EReal.real_coe_toENNReal, ← ENNReal.ofReal_inv_of_pos h1t,
+        ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul ht0.le, ← mul_assoc,
+        ← div_eq_mul_inv]
+      refine le_trans (le_of_eq ?_)
+        (ENNReal.ofReal_le_ofReal (neg_log_le_mul_posPart_div ht0.le (hx0 ω) ht1))
+      rw [ENNReal.ofReal_max, ENNReal.ofReal_zero, max_eq_left zero_le]
+    have := (h_lhs.trans k).trans h_rhs
+    rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+      lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+      lintegral_mul_const' _ _ (ENNReal.inv_ne_top.mpr (ENNReal.ofReal_pos.mpr h1t).ne')] at this
+    exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.mpr ht0).ne'
+      ENNReal.ofReal_ne_top).mp this
+  -- Step 3: `t → 0` along `(n + 2)⁻¹`, with Fatou's lemma: `∫ (x - 1)⁺ ≤ ∫ (1 - x)⁺`.
+  set t : ℕ → ℝ := fun n ↦ ((n : ℝ) + 2)⁻¹ with ht_def
+  have ht0 (n : ℕ) : 0 < t n := by positivity
+  have ht1 (n : ℕ) : t n < 1 := inv_lt_one_of_one_lt₀ (by linarith [n.cast_nonneg (α := ℝ)])
+  have ht_lim : Tendsto t atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
+  have step3 : ∫⁻ ω, ENNReal.ofReal (max (x ω - 1) 0) ∂Q ≤ B := by
+    have h_bound : Tendsto (fun n ↦ B * (ENNReal.ofReal (1 - t n))⁻¹) atTop (𝓝 B) := by
+      have : Tendsto (fun n ↦ (ENNReal.ofReal (1 - t n))⁻¹) atTop (𝓝 1) := by
+        have h1 : Tendsto (fun n ↦ ENNReal.ofReal (1 - t n)) atTop (𝓝 1) := by
+          have := ENNReal.tendsto_ofReal ((tendsto_const_nhds (x := (1 : ℝ))).sub ht_lim)
+          rwa [sub_zero, ENNReal.ofReal_one] at this
+        have := h1.inv
+        rwa [inv_one] at this
+      have := ENNReal.Tendsto.const_mul this (Or.inl one_ne_zero) (a := B)
+      rwa [mul_one] at this
+    calc ∫⁻ ω, ENNReal.ofReal (max (x ω - 1) 0) ∂Q
+    _ = ∫⁻ ω, liminf (fun n ↦ a (t n) ω) atTop ∂Q := by
+      refine lintegral_congr fun ω ↦ (Tendsto.liminf_eq ?_).symm
+      refine ENNReal.tendsto_ofReal ?_
+      have : Tendsto (fun n ↦ 1 + t n * max (x ω - 1) 0) atTop (𝓝 1) := by
+        have := (tendsto_const_nhds (x := (1 : ℝ))).add (ht_lim.mul_const (max (x ω - 1) 0))
+        rwa [zero_mul, add_zero] at this
+      have := (tendsto_const_nhds (x := max (x ω - 1) 0)).div this one_ne_zero
+      rwa [div_one] at this
+    _ ≤ liminf (fun n ↦ ∫⁻ ω, a (t n) ω ∂Q) atTop :=
+      lintegral_liminf_le' fun n ↦ by fun_prop
+    _ ≤ liminf (fun n ↦ B * (ENNReal.ofReal (1 - t n))⁻¹) atTop :=
+      liminf_le_liminf (Eventually.of_forall fun n ↦ step2 (t n) (ht0 n) (ht1 n))
+    _ = B := h_bound.liminf_eq
+  -- Step 4: `x + (1 - x)⁺ = 1 + (x - 1)⁺`, integrated.
+  have h_pt (ω : Ω) : ENNReal.ofReal (x ω) + ENNReal.ofReal (max (1 - x ω) 0) =
+      1 + ENNReal.ofReal (max (x ω - 1) 0) := by
+    rcases le_or_gt (x ω) 1 with h1 | h1
+    · rw [max_eq_left (sub_nonneg.mpr h1), max_eq_right (sub_nonpos.mpr h1),
+        ← ENNReal.ofReal_add (hx0 ω) (sub_nonneg.mpr h1)]
+      simp
+    · rw [max_eq_right (sub_nonpos.mpr h1.le), max_eq_left (sub_nonneg.mpr h1.le),
+        ← ENNReal.ofReal_one, ← ENNReal.ofReal_add zero_le_one (sub_nonneg.mpr h1.le)]
+      simp
+  have h_int : ∫⁻ ω, f ω ∂Q + B = 1 + ∫⁻ ω, ENNReal.ofReal (max (x ω - 1) 0) ∂Q := by
+    rw [lintegral_congr_ae (g := fun ω ↦ ENNReal.ofReal (x ω)) ?_, hB_def,
+      ← lintegral_add_left' (by fun_prop), lintegral_congr h_pt,
+      lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one]
+    filter_upwards [hfin] with ω hω using (ENNReal.ofReal_toReal hω).symm
+  refine ENNReal.le_of_add_le_add_right (ne_top_of_le_ne_top ENNReal.one_ne_top hB) ?_
+  rw [h_int]
+  gcongr
+
+/-- **Jensen's inequality along a segment**: for a probability measure `Q` and a function `f` with
+`∫⁻ f ∂Q ≤ 1`, `∫ log (1 - t + t f) ∂Q ≤ 0` for every `t ≤ 1`. -/
+lemma eintegral_log_one_sub_add_mul_nonpos [IsProbabilityMeasure Q] {f : Ω → ℝ≥0∞}
+    (hf : AEMeasurable f Q) (h : ∫⁻ ω, f ω ∂Q ≤ 1) {t : ℝ≥0∞} (ht : t ≤ 1) :
+    ∫ᵉ ω, ENNReal.log (1 - t + t * f ω) ∂Q ≤ 0 := by
+  refine eintegral_log_nonpos_of_lintegral_le_one (by fun_prop) ?_
+  rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one,
+    lintegral_const_mul' _ _ (ne_top_of_le_ne_top ENNReal.one_ne_top ht)]
+  calc 1 - t + t * ∫⁻ ω, f ω ∂Q ≤ 1 - t + t * 1 := by gcongr
+  _ = 1 := by rw [mul_one, tsub_add_cancel_of_le ht]
+
+/-- For a probability measure `Q`, `∫⁻ f ∂Q ≤ 1` exactly when `∫ log (1 - t + t f) ∂Q ≤ 0` for
+every `t ∈ (0, 1)` [LRR25, Theorem 4.7]. -/
+lemma lintegral_le_one_iff_forall_eintegral_log_nonpos [IsProbabilityMeasure Q] {f : Ω → ℝ≥0∞}
+    (hf : AEMeasurable f Q) :
+    ∫⁻ ω, f ω ∂Q ≤ 1 ↔ ∀ t ∈ Ioo (0 : ℝ≥0∞) 1, ∫ᵉ ω, ENNReal.log (1 - t + t * f ω) ∂Q ≤ 0 :=
+  ⟨fun h _ ht ↦ eintegral_log_one_sub_add_mul_nonpos hf h ht.2.le,
+    lintegral_le_one_of_forall_eintegral_log_nonpos hf⟩
+
+end Segment
 
 /-! ### Dual feasibility of the reverse information projection -/
 
@@ -380,5 +591,60 @@ lemma IsNumeraire.tfae_eq_ripr [IsFiniteMeasure Q] (hS : ∀ P ∈ S, P univ ≤
     simp [h_pos.le, h_pos.not_ge]
   rw [h1, forall₂_congr fun P hP ↦ by rw [h2 P hP], forall₂_congr h3]
   exact tfae_eq_ripr hS hR₀ hR₀Q hQR₀
+
+
+/-! ### With a reference measure -/
+
+/-- **The reverse information projection with a reference measure** [LRR25, Theorem 4.7]. Let the
+members of a null `S` have mass at most one and be absolutely continuous with respect to a
+σ-finite measure `μ`, and let `R` be a member of the effective null equivalent to the probability
+measure `Q`. With `p` and `r` the densities of `P ∈ S` and `R` with respect to `μ`, the following
+are equivalent: `R` is the reverse information projection; `∫⁻ p / r ∂Q ≤ 1` for every `P ∈ S`
+[LRR25, (4.3)]; and `∫ log (((1 - t) r + t p) / r) ∂Q ≤ 0` for every `t ∈ (0, 1)` and every
+`P ∈ S` [LRR25, (4.4)]. The conditions need only be checked on `S`, not on the effective null as
+in `ProbabilityTheory.tfae_eq_ripr`. The paper's hypotheses that `Q ≪ μ` and that `Q` is
+absolutely continuous with respect to `S` follow from `Q ≪ R`. -/
+lemma tfae_eq_ripr_of_dominated [IsProbabilityMeasure Q] [SigmaFinite μ] (hS : ∀ P ∈ S, P univ ≤ 1)
+    (hSμ : ∀ P ∈ S, P ≪ μ) (hR : R ∈ effectiveSet S) (hRQ : R ≪ Q) (hQR : Q ≪ R) :
+    List.TFAE [R = ripr Q S,
+      ∀ P ∈ S, ∫⁻ ω, P.rnDeriv μ ω / R.rnDeriv μ ω ∂Q ≤ 1,
+      ∀ P ∈ S, ∀ t ∈ Ioo (0 : ℝ≥0∞) 1,
+        ∫ᵉ ω, ENNReal.log (((1 - t) * R.rnDeriv μ ω + t * P.rnDeriv μ ω) / R.rnDeriv μ ω) ∂Q
+          ≤ 0] := by
+  have := isFiniteMeasure_of_mem_effectiveSet hS hR
+  have hRμ : R ≪ μ := absolutelyContinuous_of_mem_effectiveSet hR hSμ
+  have hQμ : Q ≪ μ := hQR.trans hRμ
+  have hQS : Q.AbsolutelyContinuousSet S :=
+    hQR.trans_absolutelyContinuousSet (absolutelyContinuousSet_of_mem_effectiveSet hR)
+  -- `p / r` is `Q`-almost surely the density `dP/dR`
+  have h_div (P : Measure Ω) (hP : P ∈ S) :
+      (fun ω ↦ P.rnDeriv μ ω / R.rnDeriv μ ω) =ᵐ[Q] P.rnDeriv R :=
+    have : IsFiniteMeasure P := ⟨(hS P hP).trans_lt ENNReal.one_lt_top⟩
+    hQR.ae_le (Measure.rnDeriv_eq_div (hSμ P hP) hRμ).symm
+  tfae_have 1 → 2 := by
+    rintro rfl P hP
+    rw [lintegral_congr_ae (h_div P hP)]
+    exact lintegral_rnDeriv_ripr_le_one hS hQS (subset_effectiveSet hP)
+  tfae_have 2 → 1 := fun h ↦ by
+    have hX := (isNumeraire_div_rnDeriv_iff hS hSμ hQμ hR hQR).mpr h
+    have h_eq : (fun ω ↦ Q.rnDeriv μ ω / R.rnDeriv μ ω) =ᵐ[Q] Q.rnDeriv R :=
+      hQR.ae_le (Measure.rnDeriv_eq_div hQμ hRμ).symm
+    rw [hX.ripr_eq hS]
+    calc R = Q.withDensity (R.rnDeriv Q) := (Measure.withDensity_rnDeriv_eq R Q hRQ).symm
+    _ = Q.withDensity fun ω ↦ (Q.rnDeriv μ ω / R.rnDeriv μ ω)⁻¹ := by
+      refine withDensity_congr_ae ?_
+      filter_upwards [h_eq, Measure.inv_rnDeriv hQR] with ω hω h_inv
+      rw [hω, ← h_inv, Pi.inv_apply]
+  tfae_have 2 ↔ 3 := by
+    have hr_pos : ∀ᵐ ω ∂Q, R.rnDeriv μ ω ≠ 0 := by
+      filter_upwards [hQR.ae_le (Measure.rnDeriv_pos hRμ)] with ω hω using hω.ne'
+    have hr_top : ∀ᵐ ω ∂Q, R.rnDeriv μ ω ≠ ∞ := hQμ.ae_le (Measure.rnDeriv_ne_top R μ)
+    refine forall₂_congr fun P hP ↦ ?_
+    rw [lintegral_le_one_iff_forall_eintegral_log_nonpos (by fun_prop)]
+    refine forall₂_congr fun t ht ↦ ?_
+    rw [eintegral_congr_ae ?_]
+    filter_upwards [hr_pos, hr_top] with ω h0 htop
+    rw [ENNReal.add_div, mul_div_assoc, ENNReal.div_self h0 htop, mul_one, mul_div_assoc]
+  tfae_finish
 
 end ProbabilityTheory
