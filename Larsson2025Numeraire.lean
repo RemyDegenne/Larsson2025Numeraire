@@ -1,7 +1,9 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
 public import Larsson2025Numeraire.ForLMLExplore.EValues.EffectiveSet.Dominated
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.BoundedInProbability
+public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Duality
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.LogOptimal
 public import Larsson2025Numeraire.ForLMLExplore.EValues.Utility.Power
 public import Larsson2025Numeraire.ForLMLExplore.MeasureTheory.Measure.Decomposition.RadonNikodym

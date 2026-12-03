@@ -44,6 +44,7 @@ This chapter follows Section~3 of \cite{LRR25}.
 \end{theorem}
 
 \begin{proof}
+  \leanok
   The characterizations are Lemma~\ref{lem:ripr-dual}. Strong duality is Statlib's
   \texttt{maxUtility\_eq\_iInf\_klIntegral\_effectiveSet} and
   \texttt{maxUtility\_eq\_klIntegral\_ripr}, with the numeraire attaining the supremum
@@ -74,10 +75,11 @@ This chapter follows Section~3 of \cite{LRR25}.
 \end{theorem}
 
 \begin{proof}
-  The case $\lambda^* = 0$ is degenerate, the case $\lambda^* = 1$ is Theorem~\ref{thm:3.6}, and
-  for $\lambda^* \in (0, 1)$ Theorem~\ref{thm:3.6} applies to $\Q^*$
-  (Lemma~\ref{lem:cond-numeraire}). When $\lambda^* < 1$ all terms of the strong duality are
-  infinite.
+  \leanok
+  Lemma~\ref{lem:cond-numeraire}: the case $\lambda^* = 0$ is degenerate, and for $\lambda^* > 0$
+  Theorem~\ref{thm:3.6} applies to $\Q^*$. The strong duality of Theorem~\ref{thm:3.6} needs no
+  absolute continuity. The hypotheses that $\PP^*$ has mass at most one and that $\lambda^* < 1$
+  are not needed.
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 3.15]{LRR25}}, corrected]
@@ -93,6 +95,7 @@ This chapter follows Section~3 of \cite{LRR25}.
 \end{corollary}
 
 \begin{proof}
+  \leanok
   The numeraire is LMLExplore's \texttt{isNumeraire\_piecewise\_rnDeriv\_cond}. Off $N$,
   $1 / X^* = \Q(N^c)\, d\PP_0/d\Q$ $\Q$-almost surely, and $1/X^* = 0 = d\PP_0^a/d\Q$ on $N$:
   Lemma~\ref{lem:point-ripr}.

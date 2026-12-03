@@ -55,37 +55,105 @@ provide, at the generality of the literature. Its Lean code goes to
   (The paper uses a decomposition lemma of Brannath and Schachermayer instead of the numeraire.)
 \end{proof}
 
-\begin{lemma}[{\cite[Theorems 3.6 and 4.7]{LRR25}}]
-  \label{lem:ripr-dual}
-  Assume $\Q \ll \Pcal$ and let $R \in \Peff$ be equivalent to $\Q$. Then $R$ is the RIPr iff
-  $\E_{\Q}[dP/dR] \le 1$ for every $P \in \Peff$, iff $\E_{\Q}[\log dP/dR] \le 0$ for every
-  $P \in \Peff$; with a reference measure, iff $\E_{\Q}[\log(((1-t) r + t p)/r)] \le 0$ for every
-  $t \in (0, 1)$ and $P \in \Pcal$.
+\begin{lemma}
+  \label{lem:midpoint}
+  \lean{ProbabilityTheory.isFiniteMeasure_midpoint, ProbabilityTheory.rnDeriv_midpoint_left,
+    ProbabilityTheory.eq_of_eintegral_log_rnDeriv_midpoint_nonpos}
+  \leanok
+  \uses{lem:logopt}
+  Let $R$ and $R'$ be finite measures equivalent to a probability measure $\Q$, and $M = (R +
+  R')/2$. If $\E_{\Q}[\log dM/dR] \le 0$ and $\E_{\Q}[\log dM/dR'] \le 0$, then $R = R'$.
 \end{lemma}
 
 \begin{proof}
-  The first condition says that $d\Q/dR$ is an e-variable, hence the numeraire by
-  Theorem~\ref{thm:4.1}. The logarithmic conditions follow by Jensen's inequality, and imply the
-  first by the argument of Proposition~\ref{prop:2.4} along $(1 - t) R + t P$.
+  \leanok
+  With $g = dR'/dR$, $dM/dR = u = (1 + g)/2$ and $dM/dR' = u/g$, $\Q$-almost surely. Both
+  logarithms are at least $-\log 2$, so their expectations add up: $\E_{\Q}[\log(u^2/g)] \le 0$.
+  By the inequality of arithmetic and geometric means (as in Lemma~\ref{lem:logopt}), $u^2/g \ge
+  1$, with equality only where $g = 1$: the integrand is nonnegative, hence zero $\Q$-almost
+  surely, and $g = 1$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 3.6]{LRR25}}]
+  \label{lem:ripr-dual}
+  \lean{ProbabilityTheory.tfae_eq_ripr, ProbabilityTheory.rnDeriv_ripr_ae_eq,
+    ProbabilityTheory.lintegral_rnDeriv_ripr_le_one,
+    ProbabilityTheory.eintegral_log_rnDeriv_ripr_nonpos,
+    ProbabilityTheory.eintegral_log_nonpos_of_lintegral_le_one}
+  \leanok
+  \uses{lem:midpoint}
+  Let the members of $\Pcal$ have mass at most one, and let $R \in \Peff$ be equivalent to $\Q$
+  (then $\Q \ll \Pcal$). Then $R$ is the RIPr iff $\E_{\Q}[dP/dR] \le 1$ for every $P \in \Peff$,
+  iff $\E_{\Q}[\log dP/dR] \le 0$ for every $P \in \Peff$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For the RIPr $\PP^*$, $dP/d\PP^* = X^* dP/d\Q$ $\Q$-almost surely, with $X^*$ the numeraire, and
+  $\E_{\Q}[X^* dP/d\Q] \le \E_{P}[X^*] \le 1$. The logarithmic condition follows by Jensen's
+  inequality. Conversely, apply the logarithmic condition to the midpoint $(R + \PP^*)/2 \in
+  \Peff$, and its counterpart for $\PP^*$, which holds by the first part: $R = \PP^*$ by
+  Lemma~\ref{lem:midpoint}. The paper argues instead along $(1 - t) R + t P$ as $t \to 0$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 4.7]{LRR25}}]
+  \label{lem:desc-gain}
+  With a reference measure, for $R \in \Peff$ equivalent to $\Q$ with density $r$, $R$ is the RIPr
+  iff $\E_{\Q}[\log(((1-t) r + t p)/r)] \le 0$ for every $t \in (0, 1)$ and $P \in \Pcal$ with
+  density $p$.
+\end{lemma}
+
+\begin{proof}
+  The condition follows from $\E_{\Q}[p/r] \le 1$ by Jensen's inequality. Conversely, $\log y \ge
+  1 - 1/y$ and $-\log y \le 1/y - 1$ give
+  $\E_{\Q}[(p/r - 1)^+ / (1 + t(p/r - 1)^+)] \le (1 - t)^{-1} \E_{\Q}[(1 - p/r)^+]$, and $t \to
+  0$ gives $\E_{\Q}[p/r] \le 1$ by monotone convergence. Then $q/r$ is the numeraire
+  (\texttt{isNumeraire\_div\_rnDeriv\_iff}).
 \end{proof}
 
 \begin{lemma}[{\cite[Theorem 3.13]{LRR25}}]
   \label{lem:cond-numeraire}
-  Let $X^*$ be the numeraire, $\lambda^* = \Q(X^* < \infty) > 0$ and $\Q^* = \Q(\cdot \mid X^* <
-  \infty)$. Then $X^*$ is the numeraire under $\Q^*$, $\Q^* \ll \Pcal$, and the RIPr of $\Q^*$ is
-  that of $\Q$ divided by $\lambda^*$.
+  \lean{ProbabilityTheory.IsNumeraire.cond_ne_top,
+    ProbabilityTheory.IsNumeraire.ripr_eq_restrict,
+    ProbabilityTheory.IsNumeraire.ripr_absolutelyContinuous_restrict,
+    ProbabilityTheory.IsNumeraire.restrict_absolutelyContinuous_ripr,
+    ProbabilityTheory.IsNumeraire.inv_smul_ripr_mem_effectiveSet,
+    ProbabilityTheory.IsNumeraire.ripr_eq_smul, ProbabilityTheory.IsNumeraire.ripr_cond_ne_top,
+    ProbabilityTheory.IsNumeraire.tfae_eq_ripr}
+  \leanok
+  \uses{lem:ripr-dual, lem:logopt}
+  Let $X^*$ be the numeraire, $\lambda^* = \Q(X^* < \infty)$ and $\Q^* = \Q(\cdot \mid X^* <
+  \infty)$. Then $X^*$ is the numeraire under $\Q^*$, the RIPr of $\Q^*$ is that of $\Q$ divided by
+  $\lambda^*$, the RIPr is equivalent to $\Q$ on $\{X^* < \infty\}$, vanishes off it and belongs to
+  $\lambda^* \Peff$, and the characterizations of Theorem~\ref{thm:3.13} hold.
 \end{lemma}
 
 \begin{proof}
-  For an e-variable $X$, set $X' = X$ on $\{X^* < \infty\}$ and $\infty$ elsewhere; then
-  $\E_{\Q^*}[X/X^*] = (\E_{\Q}[X'/X^*] - \Q(X^* = \infty))/\lambda^* \le 1$.
+  \leanok
+  With the division of $[0, \infty]$, $Y / X^* = 0$ where $X^* = \infty$, so $\E_{\Q}[Y/X^*
+  \indic_{\{X^* < \infty\}}] = \E_{\Q}[Y/X^*] \le \Q(0 < X^* < \infty) = \lambda^*$ for every
+  e-variable $Y$. The RIPr has density $1/X^*$, which vanishes off $\{X^* < \infty\}$ and is
+  positive on it. For the characterizations, the case $\lambda^* = 0$ is trivial: every term
+  vanishes. Otherwise $R = \lambda^* P$ with $P \in \Peff$, $P$ is equivalent to $\Q^*$ (it lives
+  on $\{X^* < \infty\}$, as $X^*$ is an e-variable), and Lemma~\ref{lem:ripr-dual} applies to $P$
+  under $\Q^*$: $dP'/dR = (\lambda^*)^{-1} dP'/dP$ for $P' \in \Peff$.
 \end{proof}
 
 \begin{lemma}[{\cite[Corollary 3.15]{LRR25}}]
   \label{lem:point-ripr}
-  For a point null $\{\PP_0\}$ and $N$ as in Corollary~\ref{cor:3.15}, the RIPr is
-  $\Q(N^c) \PP_0^a$.
+  \lean{ProbabilityTheory.ripr_singleton_eq_smul_withDensity}
+  \leanok
+  For a point null $\{\PP_0\}$, a finite $\Q$ and $N$ as in Corollary~\ref{cor:3.15}, the RIPr is
+  $\Q(N^c) \PP_0^a$, with $\PP_0^a = \Q.\mathrm{withDensity}(d\PP_0/d\Q)$ the part of $\PP_0$
+  absolutely continuous with respect to $\Q$.
 \end{lemma}
+
+\begin{proof}
+  \leanok
+  The numeraire $X^*$ is $\infty$ on $N$ and $d\Q^*/d\PP_0$ off $N$, $\Q^* = \Q(\cdot \mid N^c)$.
+  On $N$, $1/X^* = 0 = d\PP_0/d\Q$ $\Q$-almost surely, as $\E_{\Q}[(d\PP_0/d\Q) \indic_N] \le
+  \PP_0(N) = 0$. Off $N$, $1/X^* = d\PP_0/d\Q^* = \Q(N^c)\, d\PP_0/d\Q$, $\Q$-almost surely.
+\end{proof}
 
 \begin{lemma}[{\cite[Corollaries 4.10 and 4.11]{LRR25}}]
   \label{lem:entropy-min}

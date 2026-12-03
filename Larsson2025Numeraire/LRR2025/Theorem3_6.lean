@@ -7,6 +7,7 @@ module
 
 public import Statlib.EValues.RIPr
 public import LMLExplore.MeasureTheory.Measure.AbsolutelyContinuousSet
+import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire.Duality
 
 /-!
 # Theorem 3.6: duality for an absolutely continuous alternative
@@ -47,13 +48,17 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {S : Set (Measure Ω)} {Q : Mea
 /-- **Theorem 3.6, characterization** [LRR25, Theorem 3.6]. Let `Q` be absolutely continuous with
 respect to `S`, and `R` a member of the effective null equivalent to `Q`. The following are
 equivalent: `R` is the reverse information projection; `E_Q[dP^a/dR] ≤ 1` for every member `P` of
-the effective null; `E_Q[log (dP^a/dR)] ≤ 0` for every member `P` of the effective null. -/
+the effective null; `E_Q[log (dP^a/dR)] ≤ 0` for every member `P` of the effective null. The
+hypothesis that `Q` is absolutely continuous with respect to `S` is not needed: it follows from
+`Q ≪ R` and `R` in the effective null. -/
 theorem theorem_3_6_tfae (hS : ∀ P ∈ S, IsProbabilityMeasure P) (hQS : Q.AbsolutelyContinuousSet S)
     {R : Measure Ω} (hR : R ∈ effectiveSet S) (hRQ : R ≪ Q) (hQR : Q ≪ R) :
     List.TFAE [R = ripr Q S,
       ∀ P ∈ effectiveSet S, ∫⁻ ω, P.rnDeriv R ω ∂Q ≤ 1,
       ∀ P ∈ effectiveSet S, ∫ᵉ ω, ENNReal.log (P.rnDeriv R ω) ∂Q ≤ 0] := by
-  sorry
+  -- `hQS` follows from `hR` and `hQR`; it stays in the statement, as in the paper
+  have _ := hQS
+  exact tfae_eq_ripr (fun P hP ↦ (hS P hP).measure_univ.le) hR hRQ hQR
 
 /-- **Theorem 3.6, strong duality** [LRR25, Theorem 3.6, (3.3)]. For a numeraire `X`,
 `E_Q[log X] = sup_Y E_Q[log Y] = inf_{P ∈ 𝒫_eff} H(Q ∣ P) = H(Q ∣ P*)`, the supremum over the

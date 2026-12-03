@@ -7,6 +7,7 @@ module
 
 public import LMLExplore.EValues.Numeraire
 public import Mathlib.Probability.ConditionalProbability
+import Larsson2025Numeraire.ForLMLExplore.EValues.Numeraire
 
 /-!
 # Corollary 3.15: the numeraire of a point null
@@ -47,8 +48,7 @@ information projection is `Q(Nᶜ)` times the part of `P₀` absolutely continuo
 theorem corollary_3_15 {P₀ : Measure Ω} [IsProbabilityMeasure P₀] {N : Set Ω}
     [DecidablePred (· ∈ N)] (hN : MeasurableSet N) (hPN : P₀ N = 0) (hQN : Q.restrict Nᶜ ≪ P₀) :
     IsNumeraire (N.piecewise (fun _ ↦ ∞) ((Q[|Nᶜ]).rnDeriv P₀)) {P₀} Q ∧
-      ripr Q {P₀} = Q Nᶜ • Q.withDensity (P₀.rnDeriv Q) := by
-  refine ⟨isNumeraire_piecewise_rnDeriv_cond hN hPN hQN, ?_⟩
-  sorry
+      ripr Q {P₀} = Q Nᶜ • Q.withDensity (P₀.rnDeriv Q) :=
+  ⟨isNumeraire_piecewise_rnDeriv_cond hN hPN hQN, ripr_singleton_eq_smul_withDensity hN hPN hQN⟩
 
 end Larsson2025Numeraire

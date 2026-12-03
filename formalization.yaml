@@ -76,8 +76,11 @@ status:
     (Definition 2.1, Proposition 2.4 and its uniqueness, the four conditions of Theorem 2.6), with
     the library-shaped log-optimality and boundedness in probability in ForLMLExplore/. Round of
     2026-12-03: Theorem 6.1 (its five statements) and Lemma 7.1 are proved, with their library part
-    in ForLMLExplore/; 10 sorries remain.
-  sorry_count: 10
+    in ForLMLExplore/. Round of 2026-12-03: Section 3 is proved (Theorem 3.6, Theorem 3.13 and the
+    corrected Corollary 3.15), with the dual characterizations of the reverse information
+    projection, the conditional alternative and the reverse information projection of a point
+    null in ForLMLExplore/; 5 sorries remain.
+  sorry_count: 5
   sorry_in_definitions: 0
 
 automation:
@@ -154,8 +157,9 @@ alignment:
     - source: "thm:3.6 — Theorem 3.6, characterization"
       lean: "Larsson2025Numeraire.theorem_3_6_tfae"
       module: "Larsson2025Numeraire.LRR2025.Theorem3_6"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
+      note: "Q absolutely continuous with respect to the null is not used: it follows from Q ≪ R and R in the effective null."
     - source: "thm:3.6 — Theorem 3.6, strong duality"
       lean: "Larsson2025Numeraire.theorem_3_6_duality"
       module: "Larsson2025Numeraire.LRR2025.Theorem3_6"
@@ -165,13 +169,14 @@ alignment:
     - source: "thm:3.13 — Theorem 3.13, (3.6)"
       lean: "Larsson2025Numeraire.theorem_3_13_ripr"
       module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:3.13 — Theorem 3.13, characterization"
       lean: "Larsson2025Numeraire.theorem_3_13_tfae"
       module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
+      note: "The hypotheses that R has mass at most one and that its restriction to {X < ∞} is absolutely continuous with respect to that of Q are not used."
     - source: "thm:3.13 — Theorem 3.13, strong duality"
       lean: "Larsson2025Numeraire.theorem_3_13_duality"
       module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
@@ -180,12 +185,13 @@ alignment:
     - source: "thm:3.13 — Theorem 3.13, conditional alternative"
       lean: "Larsson2025Numeraire.theorem_3_13_cond"
       module: "Larsson2025Numeraire.LRR2025.Theorem3_13"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
+      note: "The hypothesis Q(X < ∞) < 1 is not used."
     - source: "cor:3.15 — Corollary 3.15"
       lean: "Larsson2025Numeraire.corollary_3_15"
       module: "Larsson2025Numeraire.LRR2025.Corollary3_15"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       erratum: "E1"
       note: "The reverse information projection is Q(Nᶜ) P₀ᵃ, not P₀ᵃ."

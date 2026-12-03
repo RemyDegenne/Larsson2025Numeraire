@@ -21,6 +21,7 @@ kind of error and when it was found. Entries are numbered `E1`, `E2`, … and ne
   reverse information projection belongs to `λ* 𝒫_eff` with `λ* = Q(X* < ∞) = Q(Nᶜ)`. The numeraire
   stated in the corollary is correct.
 - **Lean:** `Larsson2025Numeraire.corollary_3_15` states the corrected form,
-  `ripr Q {P₀} = Q Nᶜ • Q.withDensity (P₀.rnDeriv Q)`.
+  `ripr Q {P₀} = Q Nᶜ • Q.withDensity (P₀.rnDeriv Q)`, and proves it through
+  `ProbabilityTheory.ripr_singleton_eq_smul_withDensity`, for any finite `Q`.
 - **Kind:** wrong constant.
 - **Found:** phase-1 statement check, 2026-12-03.
