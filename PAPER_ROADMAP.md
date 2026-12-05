@@ -1,6 +1,6 @@
 # Paper roadmap: The numeraire e-variable and reverse information projection
 
-Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmaps b204221bb3c4 · Refreshed 2026-12-05
+Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmaps 18ae952bf2e4 · Refreshed 2026-12-05
 
 ## Items
 
@@ -15,9 +15,9 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
 | R7 | The dominated criterion `E_Q[p / p*] ≤ 1` for the numeraire | exists | `ProbabilityTheory.isNumeraire_div_rnDeriv_iff` | – | |
 | R8 | The power-utility duality with Rényi divergences and its attainment | exists | `ProbabilityTheory.maxUtility_powerUtility_eq_iSup_renyiDiv` | – | |
 | R9 | Log-optimal e-variables are numeraires, for any alternative and any expected logarithm | target | EValues 1.2 | merged #765 | `ForLMLExplore/EValues/Numeraire/LogOptimal.lean` |
-| R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | PR #770 | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
+| R10 | The dual characterizations of the reverse information projection, and the description-gain criterion | target | EValues 1.2 | merged #770 | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
 | R11 | The reverse information projection of a point null | target | EValues 1.2 | merged #766 | `ForLMLExplore/EValues/Numeraire.lean` |
-| R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | merged #772 | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
+| R12 | Entropy minimizing and description-gain sequences converge to the reverse information projection | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/EntropyMinimizing.lean` |
 | R13 | Uniqueness of the power-utility maximizer and of the reverse Rényi projection | target | EValues 1.3 | merged #767 | `ForLMLExplore/EValues/Utility/Power.lean`, `ForLMLExplore/MeasureTheory/Measure/Decomposition/RadonNikodym.lean` |
 | R14 | E-variables are bounded in probability exactly when they are almost surely finite | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/BoundedInProbability.lean` |
 | R15 | The numeraire under the conditional alternative and the general duality | target | EValues 1.2 | proved | `ForLMLExplore/EValues/Numeraire/Duality.lean` |
@@ -66,7 +66,17 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   form (4.4) needs the limit `t → 0`, with Fatou's lemma
   (`lintegral_le_one_iff_forall_eintegral_log_nonpos`), and the reference-measure criterion of
   Theorem 4.7 is `tfae_eq_ripr_of_dominated`, for a σ-finite `μ`, members of mass at most one, and
-  without the paper's `Q ≪ S` and `Q ≪ μ`, which follow from `Q ≪ R`.
+  without the paper's `Q ≪ S` and `Q ≪ μ`, which follow from `Q ≪ R`. PR #770 ports it, with the
+  converse through `∫⁻ dP/dR ∂Q ≤ 1` and `eq_ripr_of_lintegral_rnDeriv_ripr_left_le_one` rather than
+  the midpoint, and with other names: `rnDeriv_ripr_ae_eq` becomes
+  `rnDeriv_ripr_eq_numeraire_mul_rnDeriv`, `rnDeriv_midpoint_left` is generalized to
+  `MeasureTheory.Measure.rnDeriv_smul_add_smul_self`, and the segment criterion
+  `lintegral_le_one_of_forall_eintegral_log_nonpos` (and its iff) becomes
+  `lintegral_le_one_of_forall_eintegral_log_one_sub_add_mul_nonpos`, in LMLExplore's
+  `EValues/Utility/Log.lean`. It drops `eintegral_log_rnDeriv_ripr_nonpos`, a consequence of
+  `lintegral_rnDeriv_ripr_le_one`, and leaves out R15's section of `Duality.lean` and the midpoint
+  lemmas (`isFiniteMeasure_midpoint`, `eq_of_eintegral_log_rnDeriv_midpoint_nonpos`). LMLExplore's
+  `MeasureTheory.Measure.rnDeriv_smul_add_smul` now takes weights in `ℝ≥0∞` that are not `∞`.
 - R11: EValues 1.2 derives [LRR25, Corollary 3.15] for the numeraire; the reverse information
   projection is `Q Nᶜ • Q.withDensity (P₀.rnDeriv Q)`, which corrects the corollary (erratum E1).
   PR #766 ports `ProbabilityTheory.ripr_singleton_eq_smul_withDensity`, the whole file, and
@@ -78,11 +88,21 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   (`tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr`), and Corollary 4.11 in three
   lemmas (`tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr_of_klIntegral`,
   `rnDeriv_ae_eq_rnDeriv_ripr_of_klIntegral_eq`, `klIntegral_ripr_eq_iInf`). It uses R10's
-  `tfae_eq_ripr_of_dominated`, so it ports after it. The file also has general lemmas that belong
+  `tfae_eq_ripr_of_dominated`, merged in #770. The file also has general lemmas that belong
   elsewhere in LMLExplore: the inequality (4.5) (`Real.min_abs_log_sq_div_nine_le_log`),
   completeness for the `L¹` distance of functions that need not be integrable
   (`MeasureTheory.exists_tendsto_lintegral_abs_sub_of_cauchy`) and Fatou's lemma for the extended
   integral (`MeasureTheory.eintegral_le_liminf_eintegral`).
+- R12, its pull requests: PR #772 (merged) ports only the analytic prerequisites, the inequality
+  (4.5) (`Real.min_abs_log_sq_div_nine_le_log`,
+  `Real.min_abs_log_sub_sq_div_nine_le_log_add_log`) and completeness, generalized to
+  `MeasureTheory.exists_stronglyMeasurable_tendsto_eLpNorm_sub_of_cauchy` (`eLpNorm`, any `1 ≤ p`,
+  values in a complete normed group), which replaces `exists_tendsto_lintegral_abs_sub_of_cauchy`
+  and `exists_seq_tendsto_ae_of_tendsto_lintegral_abs_sub`. The rest of the item is not in
+  LMLExplore: Fatou's lemma for the extended integral, the convergence
+  `tendsto_lintegral_abs_log_rnDeriv_sub_log_rnDeriv_ripr` (Corollary 4.10) and the three lemmas of
+  Corollary 4.11. #772 deferred them until R10 landed, which #770 now has, so the status stays
+  `proved` until the pull request that ports them, which is the one the status follows.
 - R13: EValues 1.3, first bullet, asks for the duality and the attainment; the port adds the
   uniqueness of both optimizers and the formula (6.4). It writes the affinity under `Q`,
   `∫⁻ (dP/dQ) ^ (1 - γ⁻¹) ∂Q`, through `MeasureTheory.Measure.lintegral_rpow_rnDeriv_symm`, the
@@ -108,8 +128,8 @@ Paper: RemyDegenne/Larsson2025Numeraire · LMLExplore eed76f75487f · LMLRoadmap
   LMLExplore's `absolutelyContinuousSet_iff_forall_isEVar_ae_ne_top` (R3).
 - R15: proved for any finite `Q`, in `Duality.lean` (`IsNumeraire.cond_ne_top`,
   `IsNumeraire.ripr_cond_ne_top`, `IsNumeraire.ripr_eq_smul`, `IsNumeraire.tfae_eq_ripr`); it uses
-  R10's `tfae_eq_ripr` and R9's `IsNumeraire.restrict_ne_top`, so it ports after them. EValues 1.2,
-  its bullet "The numeraire on `{X* < ∞}`", asks for [LRR25, Theorem 3.13] at this generality.
+  R10's `tfae_eq_ripr` and R9's `IsNumeraire.restrict_ne_top`, both merged (#770, #765). EValues
+  1.2, its bullet "The numeraire on `{X* < ∞}`", asks for [LRR25, Theorem 3.13] at this generality.
 - R16: proved directly with the e-variable `1_B / (μ B f)`, not through Lemma 4.5 of [LRR25]; the
   members of the null need only be σ-finite. EValues 1.1, its bullet "Upper envelopes", asks for it,
   and EValues 4.3 for its consequence that the numeraire dominates the universal inference
